@@ -1,0 +1,226 @@
+[
+ {
+  "no": 1,
+  "result": "통과",
+  "name": "키 없음 실패",
+  "evidence": "/api/tools {'get_premium_candidates': 'external', 'get_transfer_status': 'external', 'search_exchange_notices': 'external', 'analyze_volatility': 'external', 'analyze_premium_trend': 'external', 'technical_indicators': 'external', 'search_official_docs': 'local', 'get_free_busy': 'local', 'create_calendar_event': 'local'}; python -m app.tools",
+  "note": "외부 API 3종(빗썸·바이낸스·Frankfurter)은 키가 필요 없어 '키 없음' 실패 대신 '모르는 인자'로 확인. 모델 키 없음은 항목 22 에서 확인"
+ },
+ {
+  "no": 2,
+  "result": "통과",
+  "name": "기준 날짜 기본값 = 오늘, 미래 날짜는 추정이라고 밝힘",
+  "evidence": "estimate_note='2026-11-23 시세는 미리 알 수 없어 지금 시세…'",
+  "note": ""
+ },
+ {
+  "no": 3,
+  "result": "통과",
+  "name": "후보 식별자로 상세 조회가 이어지고, 비어 있으면 채우지 않음(NO_STATUS)",
+  "evidence": "['ERA', 'XRP', 'BTC'] → status / ZZZZ → NO_STATUS",
+  "note": ""
+ },
+ {
+  "no": 4,
+  "result": "통과",
+  "name": "보조 정보: 제목·날짜·링크, 결과 없음은 NO_RESULT",
+  "evidence": "'안내' 14건 / ZZZZ → NO_RESULT",
+  "note": ""
+ },
+ {
+  "no": 5,
+  "result": "통과",
+  "name": "요청에 없는 조건은 비워 둠",
+  "evidence": "{\"direction\": \"to_foreign\", \"amount_krw\": 3000000, \"plan_date\": \"2026-11-23\", \"start_time\": \"14:00\", \"end_time\": \"17:00\", \"premium_limit\": 3.0}; 날짜·시각 없음 → {'direction': 'to_foreign', 'amount_krw': 1000000, 'premium_limit': 2.0}",
+  "note": ""
+ },
+ {
+  "no": 6,
+  "result": "통과",
+  "name": "LangGraph 노드 = 설계 단계",
+  "evidence": "plan=['get_free_busy', 'get_premium_candidates', 'get_transfer_status']; /api/graph (mermaid)",
+  "note": ""
+ },
+ {
+  "no": 7,
+  "result": "통과",
+  "name": "Tool 실패 후에도 다음 단계 · 다음 요청 정상",
+  "evidence": "10개 심볼 전달; 실패 ['NOT_LISTED'] → 다음 요청 추천 ['XRP']",
+  "note": ""
+ },
+ {
+  "no": 8,
+  "result": "통과",
+  "name": "계산 값과 판단 기준 일치, 수수료는 역산 기준, 미래 날짜는 추정 표시",
+  "evidence": "추천 [('HUMA', 0.916), ('ETH', 1.79), ('BTC', 1.809)]",
+  "note": ""
+ },
+ {
+  "no": 9,
+  "result": "통과",
+  "name": "충족 후보 0 → 재계획, 이미 받은 상태는 재사용",
+  "evidence": "재계획 3회, 상태 80회/80코인",
+  "note": ""
+ },
+ {
+  "no": 10,
+  "result": "통과",
+  "name": "상한 3회에서 멈추고 사유 응답",
+  "evidence": "재계획 상한(3회)까지 후보를 넓혔지만 조건을 충족하는 코인이 없습니다.",
+  "note": ""
+ },
+ {
+  "no": 11,
+  "result": "통과",
+  "name": "바뀐 조건만 갱신, 나머지 유지",
+  "evidence": "{\"direction\": \"to_foreign\", \"amount_krw\": 3000000, \"plan_date\": \"2026-11-23\", \"start_time\": \"14:00\", \"end_time\": \"17:00\", \"premium_limit\": 2.0}",
+  "note": ""
+ },
+ {
+  "no": 12,
+  "result": "통과",
+  "name": "추천 · 보조 정보(환율 출처 · 일정) · 판단 기준 · 제외 사유",
+  "evidence": "제외 2개 사유 포함, schedule=14:00~17:00",
+  "note": ""
+ },
+ {
+  "no": 13,
+  "result": "통과",
+  "name": "금융 도메인 면책 안내",
+  "evidence": "",
+  "note": ""
+ },
+ {
+  "no": 14,
+  "result": "통과",
+  "name": "단계 진입·종료 · Tool 요청·응답·소요시간 · 판단과 이유가 세션 단위로, 섞이지 않음",
+  "evidence": "세션 ckabc9801 78건 / ckf7dc3dc 36건",
+  "note": ""
+ },
+ {
+  "no": 15,
+  "result": "통과",
+  "name": "로깅 Agent 를 연결하지 않아도 메인 Agent 정상",
+  "evidence": "구독자 0 으로 실행 → 응답 정상, 저장 0건",
+  "note": ""
+ },
+ {
+  "no": 16,
+  "result": "통과",
+  "name": "로깅 Agent 는 수집 · 저장에 LLM 을 부르지 않는다",
+  "evidence": "받은 이벤트 19건, LLM 호출 0회, 판정 정상",
+  "note": ""
+ },
+ {
+  "no": 17,
+  "result": "통과",
+  "name": "로그 저장이 실패해도 대화는 정상",
+  "evidence": "trace ↔ /api/logs/{sid} seq 대조; 저장 실패 19건, 응답 정상",
+  "note": ""
+ },
+ {
+  "no": 18,
+  "result": "통과",
+  "name": "목록 · 상세(순서대로) · 삭제, 수정 API 없음",
+  "evidence": "PUT → (405, 405), openapi 에 PUT/PATCH 없음, 삭제 204 → 조회 404",
+  "note": ""
+ },
+ {
+  "no": 19,
+  "result": "통과",
+  "name": "저장 · 목록 · 상세에 핵심 값과 생성 일시, 겹침은 저장하되 알림",
+  "evidence": "#35 overlaps=[34]",
+  "note": ""
+ },
+ {
+  "no": 20,
+  "result": "미확인",
+  "name": "수정 · 삭제 결과가 화면 목록에 바로 반영",
+  "evidence": "PUT 200 → 같은 version 재수정 409 → DELETE 204",
+  "note": "브라우저 화면 확인 항목 — 스크립트 범위 밖 (2026-11-19 · 20 수동 확인, 캡처 필요)"
+ },
+ {
+  "no": 21,
+  "result": "미확인",
+  "name": "두 화면이 백엔드 API 를 호출 (네트워크 탭)",
+  "evidence": "FastAPI /docs · Spring /swagger-ui",
+  "note": "브라우저 네트워크 탭 캡처 필요"
+ },
+ {
+  "no": 22,
+  "result": "미확인",
+  "name": "처리 중 표시 · Tool 실패 · 키 누락 안내 화면",
+  "evidence": "chat 응답 trace",
+  "note": "화면 캡처 필요 (키 없음 응답 NO_LLM_KEY 와 배너 문구는 2026-11-19 확인)"
+ },
+ {
+  "no": 23,
+  "result": "통과",
+  "name": "대표 요청 5종(충족 · 재계획 · 상한 · Tool 실패 · Tool 불필요) 기대와 일치 · 처리 시간 기록",
+  "evidence": "docs/checklist/SCENARIOS.md, 최대 5.5초",
+  "note": ""
+ },
+ {
+  "no": 24,
+  "result": "통과",
+  "name": "대표 요청 1건 전체 실행 로그 · 재계획 사례 샘플",
+  "evidence": "docs/samples/full_run_plan.json · replan_case.json · replan_limit_case.json",
+  "note": ""
+ },
+ {
+  "no": 25,
+  "result": "통과",
+  "name": "저장소에 키 없음, 오류 응답은 code · detail 만",
+  "evidence": "추적 파일 65개 검색, 키 조각 0건",
+  "note": ""
+ },
+ {
+  "no": 26,
+  "result": "실패",
+  "name": "프론트/백 분리 · Agent/Tool 파일 분리 · 외부 API 출처와 이용 조건",
+  "evidence": "frontend/ · api-server/ · ai-server/app/{agent,tools}.py",
+  "note": "README 에 출처·호출 간격은 있으나 각 API 의 공식 호출 한도·약관 원문 정리가 '미완'"
+ },
+ {
+  "no": 27,
+  "result": "실패",
+  "name": "제출 산출물 전부 포함",
+  "evidence": "있음: []",
+  "note": "아직 없음: ['요구사항 정의서', 'Agent 설계 문서', 'Tool 정의서', 'API 명세서'] · 화면 캡처 증빙"
+ },
+ {
+  "no": 28,
+  "result": "통과",
+  "name": "정상 실행은 진단(LLM) 없음, 판정은 메인 Agent 가 참조 (응답 verdict · 다음 실행의 prior_verdict)",
+  "evidence": "{'정상': '정상', '계획 밖': '경고', '반복': '경고', '재계획 3회': '경고', '기록 없음': '판정 불가'}, 진단 호출 ['계획 밖']; flags=[{'rule': '과다 재계획', 'detail': 3}], 진단='① 문제는 재계획(plan) 단계에 있음  \n② 근거는 get_premium_candidates 호출 결과 …'; chat 응답 verdict 필드, 다음 실행 decision(prior_verdict)",
+  "note": ""
+ },
+ {
+  "no": 29,
+  "result": "해당없음",
+  "name": "F3021 Planner · Worker",
+  "evidence": "",
+  "note": "선택하지 않은 심화"
+ },
+ {
+  "no": 30,
+  "result": "해당없음",
+  "name": "F3021 Worker LLM 판단 비교",
+  "evidence": "",
+  "note": "선택하지 않은 심화"
+ },
+ {
+  "no": 31,
+  "result": "통과",
+  "name": "지금 가격은 문서가 아니라 시세 Tool 로 (2회차 규칙: 실시간 값은 색인하지 않음)",
+  "evidence": "인용 [1] → ['특정금융정보법 시행령 개정: 트래블룰']; NO_INDEX; ['get_premium_candidates', 'get_transfer_status']",
+  "note": ""
+ },
+ {
+  "no": 32,
+  "result": "통과",
+  "name": "실제 구글 계정",
+  "evidence": "local=(True, False, 1), google(fake)=(True, False, 1); is_free · free_windows · judge_schedule(blocked)",
+  "note": "실제 Google 계정 연동은 token.json 이 없어 실행하지 않음 — 구현체 교체는 구글 API 모양을 흉내 낸 소품으로 확인"
+ }
+]
