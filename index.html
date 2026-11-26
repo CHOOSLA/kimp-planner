@@ -1,0 +1,153 @@
+<!doctype html>
+<!-- 화면 (F3018 · F3019 + JWT 인증)
+     서비스 백엔드: backend (Spring Boot, 8080)  ← 화면은 여기만 부른다
+     AI 서버:       ai      (FastAPI, 8000)
+     화면 띄우기:   python -m http.server 5500   →  http://localhost:5500 -->
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>김프 송금 플래너</title>
+  <link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <strong>김프 송금 플래너</strong>
+      <span class="muted">빗썸 ↔ 바이낸스 송금 계획 · 분석</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="chat" role="tab">시세 · 대화</button>
+      <button class="tab" data-view="plans" role="tab">계획 관리</button>
+      <button class="tab" data-view="logs" role="tab">실행 로그</button>
+    </nav>
+    <div id="auth-bar" class="auth-bar">
+      <span id="auth-user" class="muted small" hidden></span>
+      <button id="auth-refresh-btn" class="ghost small-btn" hidden title="Refresh Token Rotation 으로 토큰 갱신">토큰 갱신</button>
+      <button id="auth-logout-btn" class="ghost small-btn" hidden>로그아웃</button>
+      <button id="auth-open-btn" class="small-btn">로그인 / 가입</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <!-- 시세 · 대화 -->
+    <section id="view-chat" class="view workspace">
+      <aside class="market-panel">
+        <div class="section-head">
+          <h2>김프 현황</h2>
+          <button id="settings-btn" class="ghost small-btn">지표 설정</button>
+        </div>
+        <p id="market-basis" class="muted small">불러오는 중…</p>
+        <form id="settings-form" class="card settings" hidden></form>
+        <div class="table-wrap market-table"><table id="market-table" class="table"></table></div>
+
+        <div class="card chart-card">
+          <div class="chart-head">
+            <strong id="chart-title">표에서 코인을 고르세요</strong>
+            <div class="seg" id="period-seg">
+              <button data-period="1H">1시간</button><button data-period="24H" class="on">24시간</button><button data-period="7D">7일</button>
+            </div>
+          </div>
+          <div class="chart-label">가격 (원) · 볼린저 밴드</div>
+          <div id="chart-price" class="chart"></div>
+          <div class="chart-label">김프 (%) — 같은 시각 빗썸 ÷ (바이낸스 × 환율)로 다시 계산</div>
+          <div id="chart-premium" class="chart short"></div>
+          <div class="chart-label">RSI — 70 위: 많이 오른 편, 30 아래: 많이 내린 편</div>
+          <div id="chart-rsi" class="chart short"></div>
+          <p id="chart-note" class="muted small"></p>
+        </div>
+      </aside>
+
+      <div class="chat-col">
+        <div class="chat-head">
+          <span class="muted">세션 <code id="session-label">-</code></span>
+          <button id="new-session" class="ghost small-btn">새 대화</button>
+        </div>
+        <div id="messages" class="messages">
+          <div class="msg bot">
+            <div class="bubble">빗썸과 바이낸스 사이에서 코인을 옮길 때, 김프·입출금·투자 경보를 따져 송금할 코인과 시간을 계획해 드려요. 지표 분석도 해 드려요.</div>
+            <div class="examples">
+              <button class="example">내일 오후 2시부터 5시 사이에 300만원을 바이낸스로 옮기려는데 김프 2% 이하인 코인 찾아줘</button>
+              <button class="example">XRP 요즘 몇 시에 제일 많이 움직여?</button>
+              <button class="example">BTC 김프 지금 평소보다 높은 편이야? 언제 보내는 게 유리했어?</button>
+              <button class="example">SOL RSI 랑 볼린저 밴드 어때?</button>
+            </div>
+          </div>
+        </div>
+        <form id="chat-form" class="composer">
+          <input id="chat-input" autocomplete="off" maxlength="1000" placeholder="예) ETH 김프 요즘 어때? · 해외에서 국내로 500만원, 김프 2% 이상 코인 있어?" />
+          <button id="chat-send" type="submit">보내기</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 계획 관리 -->
+    <section id="view-plans" class="view" hidden>
+      <div class="section-head">
+        <h2>송금 계획</h2>
+        <button id="plan-new" class="ghost">+ 직접 추가</button>
+      </div>
+      <form id="plan-search-form" class="card plan-search">
+        <input id="filter-symbol" placeholder="코인 (예: XRP)" maxlength="20" />
+        <select id="filter-direction">
+          <option value="">방향 전체</option>
+          <option value="to_foreign">국내→해외</option>
+          <option value="to_domestic">해외→국내</option>
+        </select>
+        <input id="filter-keyword" placeholder="제목 · 메모 검색" maxlength="50" />
+        <button type="submit" class="small-btn">검색</button>
+        <button id="filter-reset" type="button" class="ghost small-btn">초기화</button>
+      </form>
+      <form id="plan-form" class="card plan-form" hidden></form>
+      <div id="plan-notice" class="notice" hidden></div>
+      <div class="table-wrap"><table id="plan-table" class="table"></table></div>
+      <div id="plan-pager" class="pager" hidden></div>
+    </section>
+
+    <!-- 실행 로그 -->
+    <section id="view-logs" class="view" hidden>
+      <div class="section-head">
+        <h2>실행 로그</h2>
+        <button id="logs-refresh" class="ghost">새로고침</button>
+      </div>
+      <p class="muted small">로깅 Agent 가 이벤트를 받는 즉시 세션 단위로 저장한 기록입니다. 조회와 삭제만 가능하고 수정할 수 없습니다.</p>
+      <div class="logs-layout">
+        <ul id="log-sessions" class="log-sessions"></ul>
+        <div id="log-detail" class="log-detail muted">왼쪽에서 세션을 고르세요.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- JWT 로그인 / 회원가입 모달 -->
+  <dialog id="auth-dialog" class="auth-dialog">
+    <div class="section-head">
+      <div class="seg" id="auth-mode-seg">
+        <button type="button" data-mode="login" class="on">로그인</button>
+        <button type="button" data-mode="signup">회원가입</button>
+      </div>
+      <button type="button" id="auth-close-btn" class="ghost small-btn">닫기</button>
+    </div>
+    <form id="auth-form" class="auth-form">
+      <label id="auth-name-wrap" hidden>이름<input id="auth-name" maxlength="50" placeholder="홍길동" /></label>
+      <label>이메일<input id="auth-email" type="email" required maxlength="100" placeholder="user@ssafy.com" /></label>
+      <label>비밀번호<input id="auth-password" type="password" required minlength="4" maxlength="100" placeholder="4자 이상" /></label>
+      <div id="auth-error" class="small auth-error" hidden></div>
+      <div class="actions">
+        <button type="submit" id="auth-submit-btn">로그인</button>
+      </div>
+      <div id="auth-demo-box" class="auth-demo muted small">
+        데모 계정:
+        <button type="button" class="ghost small-btn" data-demo="user@ssafy.com">일반 사용자</button>
+        <button type="button" class="ghost small-btn" data-demo="admin@ssafy.com">관리자</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="tpl-trace"><details class="trace"><summary>실행 과정</summary><ol class="steps"></ol></details></template>
+  <script src="config.js?v=10"></script>
+  <script src="charts.js?v=10"></script>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
