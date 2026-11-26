@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.kimpplanner.model.dao.PlanDao">
+
+	<resultMap id="planMap" type="Plan">
+		<id column="id" property="id"/>
+		<result column="mno" property="mno"/>
+		<result column="title" property="title"/>
+		<result column="symbol" property="symbol"/>
+		<result column="direction" property="direction"/>
+		<result column="amount_krw" property="amountKrw"/>
+		<result column="plan_date" property="planDate"/>
+		<result column="start_time" property="startTime"/>
+		<result column="end_time" property="endTime"/>
+		<result column="premium_pct" property="premiumPct"/>
+		<result column="memo" property="memo"/>
+		<result column="version" property="version"/>
+		<result column="created_at" property="createdAt"/>
+		<result column="updated_at" property="updatedAt"/>
+	</resultMap>
+
+	<resultMap id="planMemberMap" type="Plan" extends="planMap">
+		<association property="member" javaType="Member" columnPrefix="m_"
+			resultMap="com.ssafy.kimpplanner.model.dao.MemberDao.memberMap"/>
+	</resultMap>
+
+	<sql id="columns">
+		id, mno, title, symbol, direction, amount_krw, plan_date, start_time, end_time,
+		premium_pct, memo, version, created_at, updated_at
+	</sql>
+
+	<insert id="insert" parameterType="Plan" useGeneratedKeys="true" keyProperty="id">
+		INSERT INTO plans (mno, title, symbol, direction, amount_krw, plan_date, start_time, end_time,
+		                   premium_pct, memo, version, created_at, updated_at)
+		VALUES (#{mno}, #{title}, #{symbol}, #{direction}, #{amountKrw}, #{planDate}, #{startTime}, #{endTime},
+		        #{premiumPct}, #{memo}, 0, #{createdAt}, #{updatedAt})
+	</insert>
+
+	<select id="findAll" resultMap="planMap">
+		SELECT <include refid="columns"/> FROM plans ORDER BY plan_date, start_time, id
+	</select>
+
+	<select id="findAllByMno" resultMap="planMap">
+		SELECT <include refid="columns"/> FROM plans WHERE mno = #{mno} ORDER BY plan_date, start_time, id
+	</select>
+
+	<select id="findById" resultMap="planMap">
+		SELECT <include refid="columns"/> FROM plans WHERE id = #{id}
+	</select>
+
+	<!-- N:1 JOIN: 계획과 작성자 정보 -->
+	<select id="findDetail" resultMap="planMemberMap">
+		SELECT p.id, p.mno, p.title, p.symbol, p.direction, p.amount_krw, p.plan_date,
+		       p.start_time, p.end_time, p.premium_pct, p.memo, p.version, p.created_at, p.updated_at,
+		       m.mno AS m_mno, m.name AS m_name, m.email AS m_email, m.role AS m_role, m.created_at AS m_created_at
+		FROM plans p
+		JOIN member m ON p.mno = m.mno
+		WHERE p.id = #{id}
+	</select>
+
+	<!-- 같은 회원 · 같은 날짜에서 [start, end) 구간이 겹치는 다른 계획. 끝과 시작이 맞닿기만 하면 겹침이 아니다 -->
+	<select id="findOverlaps" resultMap="planMap">
+		SELECT <include refid="columns"/> FROM plans
+		WHERE mno = #{mno}
+		  AND plan_date = #{planDate}
+		  AND start_time &lt; #{endTime}
+		  AND end_time &gt; #{startTime}
+		  AND id != #{exceptId}
+		ORDER BY start_time
+	</select>
+
+	<!-- 동적 검색 조건 (FW_07_mybatis_lab: where / if / foreach / concat) -->
+	<sql id="planSearchWhere">
+		<where>
+			<if test="mno != null">
+				AND mno = #{mno}
+			</if>
+			<if test="symbol != null and symbol != ''">
+				AND symbol = UPPER(#{symbol})
+			</if>
+			<if test="symbols != null and symbols.size() > 0">
+				AND symbol IN
+				<foreach collection="symbols" item="sym" open="(" separator="," close=")">
+					UPPER(#{sym})
+				</foreach>
+			</if>
+			<if test="direction != null and direction != ''">
+				AND direction = #{direction}
+			</if>
+			<if test="fromDate != null and fromDate != ''">
+				AND plan_date &gt;= #{fromDate}
+			</if>
+			<if test="toDate != null and toDate != ''">
+				AND plan_date &lt;= #{toDate}
+			</if>
+			<if test="keyword != null and keyword != ''">
+				AND (title LIKE CONCAT('%', #{keyword}, '%') OR memo LIKE CONCAT('%', #{keyword}, '%'))
+			</if>
+		</where>
+	</sql>
+
+	<select id="getTotalCount" parameterType="PlanSearchCondition" resultType="int">
+		SELECT COUNT(id)
+		FROM plans
+		<include refid="planSearchWhere"/>
+	</select>
+
+	<select id="search" parameterType="PlanSearchCondition" resultMap="planMap">
+		SELECT <include refid="columns"/>
+		FROM plans
+		<include refid="planSearchWhere"/>
+		ORDER BY plan_date DESC, start_time DESC, id DESC
+		LIMIT #{offset}, #{itemsPerPage}
+	</select>
+
+	<!-- version 이 읽어 간 값과 같을 때만 바꾼다 (낙관적 잠금). 0행이면 동시 수정 충돌 -->
+	<update id="update" parameterType="Plan">
+		UPDATE plans
+		SET title = #{title},
+		    symbol = #{symbol},
+		    direction = #{direction},
+		    amount_krw = #{amountKrw},
+		    plan_date = #{planDate},
+		    start_time = #{startTime},
+		    end_time = #{endTime},
+		    premium_pct = #{premiumPct},
+		    memo = #{memo},
+		    updated_at = #{updatedAt},
+		    version = version + 1
+		WHERE id = #{id} AND version = #{version}
+	</update>
+
+	<delete id="delete">
+		DELETE FROM plans WHERE id = #{id}
+	</delete>
+
+	<delete id="deleteByMno">
+		DELETE FROM plans WHERE mno = #{mno}
+	</delete>
+</mapper>

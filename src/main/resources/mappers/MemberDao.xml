@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.kimpplanner.model.dao.MemberDao">
+
+	<resultMap id="memberMap" type="Member">
+		<id column="mno" property="mno"/>
+		<result column="name" property="name"/>
+		<result column="email" property="email"/>
+		<result column="password" property="password"/>
+		<result column="role" property="role"/>
+		<result column="refresh" property="refresh"/>
+		<result column="created_at" property="createdAt"/>
+	</resultMap>
+
+	<resultMap id="memberPlanMap" type="Member" extends="memberMap">
+		<collection property="plans" ofType="Plan" notNullColumn="id"
+			columnPrefix="p_" resultMap="com.ssafy.kimpplanner.model.dao.PlanDao.planMap"/>
+	</resultMap>
+
+	<insert id="insert" parameterType="Member" useGeneratedKeys="true" keyProperty="mno">
+		INSERT INTO member (name, email, password, role, created_at)
+		VALUES (#{name}, #{email}, #{password}, #{role}, #{createdAt})
+	</insert>
+
+	<select id="selectByEmail" resultMap="memberMap">
+		SELECT mno, name, email, password, role, refresh, created_at
+		FROM member
+		WHERE email = #{email}
+	</select>
+
+	<select id="selectById" resultMap="memberMap">
+		SELECT mno, name, email, password, role, refresh, created_at
+		FROM member
+		WHERE mno = #{mno}
+	</select>
+
+	<!-- 1:N JOIN: 회원과 보유한 송금 계획 목록 -->
+	<select id="selectDetail" resultMap="memberPlanMap">
+		SELECT m.mno, m.name, m.email, m.password, m.role, m.refresh, m.created_at,
+		       p.id AS p_id, p.mno AS p_mno, p.title AS p_title, p.symbol AS p_symbol,
+		       p.direction AS p_direction, p.amount_krw AS p_amount_krw,
+		       p.plan_date AS p_plan_date, p.start_time AS p_start_time, p.end_time AS p_end_time,
+		       p.premium_pct AS p_premium_pct, p.memo AS p_memo, p.version AS p_version,
+		       p.created_at AS p_created_at, p.updated_at AS p_updated_at
+		FROM member m
+		LEFT JOIN plans p ON m.mno = p.mno
+		WHERE m.email = #{email}
+		ORDER BY p.plan_date, p.start_time, p.id
+	</select>
+
+	<!-- 동일 회원에 대한 동시 계획 삽입을 직렬화하여 겹침 경쟁을 방지 -->
+	<select id="lockByMno" resultType="int">
+		SELECT mno FROM member WHERE mno = #{mno} FOR UPDATE
+	</select>
+
+	<update id="update" parameterType="Member">
+		UPDATE member
+		<set>
+			<if test="name != null and name != ''">name = #{name},</if>
+			<if test="role != null and role != ''">role = #{role},</if>
+		</set>
+		WHERE email = #{email}
+	</update>
+
+	<update id="updatePassword">
+		UPDATE member SET password = #{password} WHERE email = #{email}
+	</update>
+
+	<update id="updateRefresh">
+		UPDATE member SET refresh = #{refresh} WHERE email = #{email}
+	</update>
+
+	<delete id="delete">
+		DELETE FROM member WHERE mno = #{mno}
+	</delete>
+
+	<select id="searchAll" resultMap="memberMap">
+		SELECT mno, name, email, password, role, refresh, created_at
+		FROM member
+		ORDER BY mno DESC
+	</select>
+
+	<sql id="memberSearchWhere">
+		<where>
+			<if test="key == 'name' and word != null and word != ''">
+				name LIKE CONCAT('%', #{word}, '%')
+			</if>
+			<if test="key == 'email' and word != null and word != ''">
+				email LIKE CONCAT('%', #{word}, '%')
+			</if>
+			<if test="key == 'role' and word != null and word != ''">
+				role = #{word}
+			</if>
+		</where>
+	</sql>
+
+	<select id="getTotalCount" parameterType="SearchCondition" resultType="int">
+		SELECT COUNT(mno)
+		FROM member
+		<include refid="memberSearchWhere"/>
+	</select>
+
+	<select id="search" parameterType="SearchCondition" resultMap="memberMap">
+		SELECT mno, name, email, password, role, refresh, created_at
+		FROM member
+		<include refid="memberSearchWhere"/>
+		ORDER BY mno DESC
+		LIMIT #{offset}, #{itemsPerPage}
+	</select>
+</mapper>
