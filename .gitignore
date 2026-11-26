@@ -1,0 +1,17 @@
+.env
+.env.local
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.db-*
+data/
+credentials.json
+token.json
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
