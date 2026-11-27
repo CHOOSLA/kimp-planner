@@ -1,0 +1,169 @@
+{
+  "folders": [
+    {
+      "name": "infra",
+      "path": "."
+    },
+    {
+      "name": "frontend",
+      "path": "../frontend"
+    },
+    {
+      "name": "backend",
+      "path": "../backend"
+    },
+    {
+      "name": "ai",
+      "path": "../ai"
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder:ai}/.venv/Scripts/python.exe",
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Backend (Spring :8080)",
+        "type": "shell",
+        "windows": {
+          "command": "powershell",
+          "args": [
+            "-NoProfile",
+            "-Command",
+            "$jdk = Get-ChildItem \"$HOME\\.jdks\" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '(21|17|25)' } | Select-Object -First 1; if ($jdk) { $env:JAVA_HOME = $jdk.FullName; $env:Path = \"$($jdk.FullName)\\bin;$env:Path\" }; .\\mvnw.cmd spring-boot:run"
+          ]
+        },
+        "osx": {
+          "command": "./mvnw spring-boot:run"
+        },
+        "linux": {
+          "command": "./mvnw spring-boot:run"
+        },
+        "options": {
+          "cwd": "${workspaceFolder:backend}"
+        },
+        "isBackground": true,
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "group": "kimplanner-servers"
+        }
+      },
+      {
+        "label": "AI (FastAPI :8000)",
+        "type": "shell",
+        "windows": {
+          "command": ".\\.venv\\Scripts\\python.exe",
+          "args": ["-m", "uvicorn", "app.main:app", "--port", "8000", "--reload"]
+        },
+        "osx": {
+          "command": "./.venv/bin/python",
+          "args": ["-m", "uvicorn", "app.main:app", "--port", "8000", "--reload"]
+        },
+        "linux": {
+          "command": "./.venv/bin/python",
+          "args": ["-m", "uvicorn", "app.main:app", "--port", "8000", "--reload"]
+        },
+        "options": {
+          "cwd": "${workspaceFolder:ai}"
+        },
+        "isBackground": true,
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "group": "kimplanner-servers"
+        }
+      },
+      {
+        "label": "Frontend (HTTP :5500)",
+        "type": "shell",
+        "windows": {
+          "command": "..\\ai\\.venv\\Scripts\\python.exe",
+          "args": ["-m", "http.server", "5500"]
+        },
+        "osx": {
+          "command": "python3",
+          "args": ["-m", "http.server", "5500"]
+        },
+        "linux": {
+          "command": "python3",
+          "args": ["-m", "http.server", "5500"]
+        },
+        "options": {
+          "cwd": "${workspaceFolder:frontend}"
+        },
+        "isBackground": true,
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "group": "kimplanner-servers"
+        }
+      },
+      {
+        "label": "전체 서버 실행 (BE + AI + FE)",
+        "dependsOn": [
+          "Backend (Spring :8080)",
+          "AI (FastAPI :8000)",
+          "Frontend (HTTP :5500)"
+        ],
+        "dependsOrder": "parallel",
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "AI 초기 설정 (venv + 패키지 + .env)",
+        "type": "shell",
+        "windows": {
+          "command": "powershell",
+          "args": [
+            "-NoProfile",
+            "-Command",
+            "if (-not (Test-Path .venv)) { py -3.12 -m venv .venv }; .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt; if (-not (Test-Path .env)) { Copy-Item .env.example .env; Write-Host 'ai/.env 생성 완료 — OPENAI_API_KEY를 입력해 주세요.' }"
+          ]
+        },
+        "options": {
+          "cwd": "${workspaceFolder:ai}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Backend 테스트 (mvnw test)",
+        "type": "shell",
+        "windows": {
+          "command": "powershell",
+          "args": [
+            "-NoProfile",
+            "-Command",
+            "$jdk = Get-ChildItem \"$HOME\\.jdks\" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '(21|17|25)' } | Select-Object -First 1; if ($jdk) { $env:JAVA_HOME = $jdk.FullName; $env:Path = \"$($jdk.FullName)\\bin;$env:Path\" }; .\\mvnw.cmd test"
+          ]
+        },
+        "options": {
+          "cwd": "${workspaceFolder:backend}"
+        },
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "Docker Compose 실행 (MySQL 포함 전체)",
+        "type": "shell",
+        "command": "docker",
+        "args": ["compose", "up", "--build"],
+        "options": {
+          "cwd": "${workspaceFolder:infra}"
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

@@ -253,6 +253,7 @@ FinalProject/                   ← 4개 저장소를 같은 폴더 아래 나�
 ├── ai/                         ← AI 서버 (FastAPI · LangGraph · Tool 8종 · RAG · 로깅 Agent)
 └── infra/                      ← [현재 저장소] 전체 README · 기술 문서 · 통합 실행 · 검증 스크립트
     ├── README.md               ← 지금 보고 있는 전체 안내서
+    ├── kimplanner.code-workspace ← VS Code 멀티 루트 워크스페이스 · 3개 서버 동시 실행(Ctrl+Shift+B)
     ├── run.ps1                 ← Windows 에서 3개 서버를 한 번에 띄우는 스크립트
     ├── docker-compose.yml      ← MySQL 포함 전체 4개 컨테이너를 한 번에 실행
     ├── .env.example            ← Docker 통합 실행용 환경변수 예시
@@ -312,6 +313,13 @@ cd infra
 copy .env.example .env      # .env 파일을 열어 OPENAI_API_KEY= 뒤에 GMS 키 입력
 docker compose up --build
 ```
+
+### 2단계-C: VS Code에서 4개 저장소를 한 창에 열고 한 번에 실행하기
+
+1. VS Code에서 **File → Open Workspace from File...** → `infra/kimplanner.code-workspace` 열기
+   - `infra`, `frontend`, `backend`, `ai` 4개 저장소가 한 창에 열리고 Git(Source Control)도 각각 추적됩니다.
+2. 처음 한 번만 `Ctrl + Shift + P` → **Tasks: Run Task** → **`AI 초기 설정 (venv + 패키지 + .env)`** 실행 후 생성된 `ai/.env`에 `OPENAI_API_KEY` 입력
+3. **`Ctrl + Shift + B`** (기본 빌드 작업: `전체 서버 실행 (BE + AI + FE)`)를 누르면 VS Code 내장 터미널에서 Spring(`:8080`), FastAPI(`:8000`), Frontend(`:5500`)가 동시에 실행됩니다.
 
 ### 3단계: 브라우저로 접속하기
 
