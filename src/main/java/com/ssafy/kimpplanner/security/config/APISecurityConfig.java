@@ -70,7 +70,8 @@ public class APISecurityConfig {
 
 		http.authorizeHttpRequests(authorize -> authorize
 				.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-				.requestMatchers("/api/v1/auth/**", "/api/v1/public/**", "/api/v1/market/**", "/api/v1/health").permitAll()
+				.requestMatchers("/api/v1/auth/**", "/api/v1/public/**", "/api/v1/market/**", "/api/v1/health",
+						"/api/v1/ai/status").permitAll()
 				.requestMatchers(HttpMethod.GET, "/api/v1/members").hasRole("ADMIN")
 				.anyRequest().authenticated());
 
