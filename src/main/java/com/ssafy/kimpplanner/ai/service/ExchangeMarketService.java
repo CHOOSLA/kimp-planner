@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
 
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -45,7 +46,8 @@ public class ExchangeMarketService {
 
 	private final RestClient restClient;
 	private final ConcurrentHashMap<String, CacheEntry> cache = new ConcurrentHashMap<>();
-	private final ConcurrentHashMap<String, Object> keyLocks = new ConcurrentHashMap<>();
+	/** Java 21 가상 스레드 환경에서 블로킹 HTTP I/O 시 캐리어 OS 스레드 Pinning 을 막기 위해 synchronized 대신 ReentrantLock 사용 */
+	private final ConcurrentHashMap<String, ReentrantLock> keyLocks = new ConcurrentHashMap<>();
 
 	public ExchangeMarketService(@Qualifier("exchangeRestClient") RestClient exchangeRestClient) {
 		this.restClient = exchangeRestClient;
@@ -70,8 +72,9 @@ public class ExchangeMarketService {
 		if (hit != null && hit.expiresAtMs() > now) {
 			return (T) hit.value();
 		}
-		Object lock = keyLocks.computeIfAbsent(key, k -> new Object());
-		synchronized (lock) {
+		ReentrantLock lock = keyLocks.computeIfAbsent(key, k -> new ReentrantLock());
+		lock.lock();
+		try {
 			now = System.currentTimeMillis();
 			hit = cache.get(key);
 			if (hit != null && hit.expiresAtMs() > now) {
@@ -80,6 +83,8 @@ public class ExchangeMarketService {
 			T loaded = loader.get();
 			cache.put(key, new CacheEntry(now + ttlSeconds * 1000L, loaded));
 			return loaded;
+		} finally {
+			lock.unlock();
 		}
 	}
 

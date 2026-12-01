@@ -1,6 +1,7 @@
 package com.ssafy.kimpplanner.ai;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -8,20 +9,32 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ToolContext;
+import org.springframework.http.HttpStatus;
 
 import com.ssafy.kimpplanner.ai.agent.KimpDynamicPlanner;
 import com.ssafy.kimpplanner.ai.dto.DynamicPlanResponse;
 import com.ssafy.kimpplanner.ai.dto.DynamicStepDecision;
 import com.ssafy.kimpplanner.ai.dto.ToolResult;
+import com.ssafy.kimpplanner.ai.service.SpringAiExecutionGuard;
 import com.ssafy.kimpplanner.ai.tool.KnowledgeTool;
 import com.ssafy.kimpplanner.ai.tool.MarketTool;
 import com.ssafy.kimpplanner.ai.tool.PlanTool;
+import com.ssafy.kimpplanner.exception.ApiException;
+import com.ssafy.kimpplanner.gateway.AiProperties;
+import com.ssafy.kimpplanner.gateway.IdempotencyCache;
 import com.ssafy.kimpplanner.model.dto.Plan;
 import com.ssafy.kimpplanner.model.dto.PlanRequest;
 import com.ssafy.kimpplanner.model.dto.PlanSaveResult;
@@ -114,5 +127,72 @@ class SpringAiMigrationTest {
 		assertThat(response.trace().get(0).ok()).isTrue();
 		assertThat(response.answer()).contains("화이트리스트 등록 필요");
 		assertThat(response.answer()).contains("공개 시세로 계산한 참고 정보");
+	}
+
+	@Test
+	void executionGuardReplaysIdempotentRequestOnce() {
+		AiProperties props = new AiProperties("http://localhost:8000", Duration.ofSeconds(1), Duration.ofSeconds(5),
+				2, Duration.ofMillis(100), Duration.ofMinutes(5));
+		IdempotencyCache cache = new IdempotencyCache(props);
+		SpringAiExecutionGuard guard = new SpringAiExecutionGuard(props, cache, new ObjectMapper());
+
+		AtomicInteger calls = new AtomicInteger();
+		IdempotencyCache.Result first = guard.execute("chat", 7, "s1", "req-key-1",
+				sid -> Map.of("count", calls.incrementAndGet(), "sid", sid));
+		IdempotencyCache.Result second = guard.execute("chat", 7, "s1", "req-key-1",
+				sid -> Map.of("count", calls.incrementAndGet(), "sid", sid));
+
+		assertThat(calls.get()).isEqualTo(1);
+		assertThat(first.replayed()).isFalse();
+		assertThat(second.replayed()).isTrue();
+		assertThat(second.body()).isEqualTo(first.body());
+	}
+
+	@Test
+	void executionGuardEnforcesSessionBusyAndBulkheadLimit() throws Exception {
+		AiProperties props = new AiProperties("http://localhost:8000", Duration.ofSeconds(1), Duration.ofSeconds(5),
+				1, Duration.ofMillis(80), Duration.ofMinutes(5));
+		SpringAiExecutionGuard guard = new SpringAiExecutionGuard(props, new IdempotencyCache(props), new ObjectMapper());
+
+		CountDownLatch entered = new CountDownLatch(1);
+		CountDownLatch release = new CountDownLatch(1);
+
+		ExecutorService pool = Executors.newSingleThreadExecutor();
+		try {
+			Future<IdempotencyCache.Result> running = pool.submit(() -> guard.execute("chat", 7, "same-sess", null, sid -> {
+				entered.countDown();
+				try {
+					release.await(3, TimeUnit.SECONDS);
+				} catch (InterruptedException e) {
+					Thread.currentThread().interrupt();
+				}
+				return Map.of("ok", true);
+			}));
+
+			assertThat(entered.await(2, TimeUnit.SECONDS)).isTrue();
+
+			// 같은 사용자·세션 동시 요청 -> 409 SESSION_BUSY
+			assertThatThrownBy(() -> guard.execute("chat", 7, "same-sess", null, sid -> Map.of("ok", true)))
+					.isInstanceOf(ApiException.class)
+					.satisfies(ex -> {
+						ApiException api = (ApiException) ex;
+						assertThat(api.getStatus()).isEqualTo(HttpStatus.CONFLICT);
+						assertThat(api.getCode()).isEqualTo("SESSION_BUSY");
+					});
+
+			// 다른 세션이라도 maxConcurrent=1 초과 -> 503 AI_BUSY
+			assertThatThrownBy(() -> guard.execute("chat", 8, "other-sess", null, sid -> Map.of("ok", true)))
+					.isInstanceOf(ApiException.class)
+					.satisfies(ex -> {
+						ApiException api = (ApiException) ex;
+						assertThat(api.getStatus()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
+						assertThat(api.getCode()).isEqualTo("AI_BUSY");
+					});
+
+			release.countDown();
+			assertThat(running.get(2, TimeUnit.SECONDS).body()).contains("\"ok\":true");
+		} finally {
+			pool.shutdownNow();
+		}
 	}
 }
