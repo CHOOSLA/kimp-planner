@@ -32,3 +32,14 @@ CREATE TABLE IF NOT EXISTS plans (
     INDEX idx_plans_symbol (symbol),
     CONSTRAINT fk_plans_member FOREIGN KEY (mno) REFERENCES member (mno) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Spring AI JDBC 대화 메모리 테이블 (세션별 대화 맥락 영속화, 재기동 시 기존 이력 보존)
+CREATE TABLE IF NOT EXISTS SPRING_AI_CHAT_MEMORY (
+    conversation_id VARCHAR(255) NOT NULL,
+    sequence_id     BIGINT       NOT NULL,
+    type            VARCHAR(50)  NOT NULL,
+    content         TEXT         NOT NULL,
+    metadata        JSON,
+    timestamp       TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (conversation_id, sequence_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
