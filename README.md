@@ -69,25 +69,12 @@
 ## 구조
 
 ```mermaid
-flowchart TB
-  FE["frontend :5500<br/>HTML · CSS · JS"]
-  subgraph backend["backend :8080 · Spring Boot"]
-    direction LR
-    GW["대화 입구<br/>중복 키 · 동시 4건 제한"]
-    SAI["Spring AI Agent<br/>/api/v1/ai"]
-    PLAN["PlanService<br/>계획 저장 · version 비교"]
-  end
-  AI["ai :8000 · FastAPI<br/>LangGraph Agent · Tool · RAG"]
-  DB[("MySQL 8.0<br/>계획 · 대화 기록")]
-  EX["빗썸 · 바이낸스 · 환율 API"]
-  FE -->|"모든 요청 (JWT)"| GW
-  GW -->|"기존 경로 /api/v1/chat"| AI
-  GW -->|"새 경로"| SAI
-  SAI -->|"ToolContext로 검증한 권한만"| PLAN
-  PLAN --> DB
-  SAI --> DB
-  AI --> EX
-  SAI --> EX
+flowchart LR
+  FE["frontend<br/>화면"] -->|"모든 요청 (JWT)"| BE["backend · Spring Boot<br/>입구 동시성 제어<br/>계획 저장 · Spring AI"]
+  BE --> DB[("MySQL<br/>계획 · 대화 기록")]
+  BE -->|"기존 경로"| AI["ai · FastAPI<br/>LangGraph Agent"]
+  AI --> EX["빗썸 · 바이낸스<br/>환율 API"]
+  BE -->|"Spring AI Tool"| EX
 ```
 
 | 폴더 | 역할 | 기술 |
