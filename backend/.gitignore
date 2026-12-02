@@ -1,0 +1,12 @@
+target/
+data/
+.env
+.env.local
+.idea/
+.vscode/
+*.iml
+*.log
+*.db
+*.db-*
+.DS_Store
+Thumbs.db
