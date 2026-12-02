@@ -19,12 +19,17 @@
 
 ## 한눈에 보기
 
-| | |
-| --- | --- |
-| **무엇을 하나요** | "내일 오후 2시부터 5시 사이에 300만원을 바이낸스로 옮기려는데 김프 2% 이하인 코인 찾아줘"라고 물으면, 실시간 김프와 입출금 상태, 투자 경보를 확인해 후보 코인과 예상 차액을 알려 주고 계획으로 저장합니다. |
-| **어떻게 동작하나요** | 화면은 Spring Boot 백엔드만 부릅니다. 백엔드가 로그인, 계획 저장, 동시성 제어를 맡고, AI 대화는 LangGraph Agent가 Tool을 골라 실행해 답합니다. |
-| **무엇을 신경 썼나요** | 오래 걸리는 AI 호출이 짧은 요청을 막지 않게 하는 것, 같은 질문이나 같은 계획 수정이 겹쳐도 결과가 꼬이지 않게 하는 것, AI가 사용자 권한을 직접 다루지 않게 하는 것입니다. |
-| **어디서 이어졌나요** | 김프 원인을 공식 문서로 설명하던 RAG 서비스 [KimpScope](https://github.com/CHOOSLA/kimpscope)의 후속입니다. KimpScope의 문서 검색과 "실시간 값은 색인하지 않는다"는 원칙을 그대로 옮겨 왔습니다. |
+**무엇을 하나요**  
+"내일 오후 2시부터 5시 사이에 300만원을 바이낸스로 옮기려는데 김프 2% 이하인 코인 찾아줘"라고 물으면, 실시간 김프와 입출금 상태, 투자 경보를 확인해 후보 코인과 예상 차액을 알려 주고 계획으로 저장합니다.
+
+**어떻게 동작하나요**  
+화면은 Spring Boot 백엔드만 부릅니다. 백엔드가 로그인, 계획 저장, 동시성 제어를 맡고, AI 대화는 LangGraph Agent가 Tool을 골라 실행해 답합니다.
+
+**무엇을 신경 썼나요**  
+오래 걸리는 AI 호출이 짧은 요청을 막지 않게 하는 것, 같은 질문이나 같은 계획 수정이 겹쳐도 결과가 꼬이지 않게 하는 것, AI가 사용자 권한을 직접 다루지 않게 하는 것입니다.
+
+**어디서 이어졌나요**  
+김프 원인을 공식 문서로 설명하던 RAG 서비스 [KimpScope](https://github.com/CHOOSLA/kimpscope)의 후속입니다. KimpScope의 문서 검색과 "실시간 값은 색인하지 않는다"는 원칙을 그대로 옮겨 왔습니다.
 
 <br/>
 
@@ -65,17 +70,16 @@
 
 ```mermaid
 flowchart LR
-  FE["frontend :5500<br/>HTML, CSS, JS"] -->|"모든 요청 (JWT)"| BE
-
-  subgraph BE["backend :8080 · Spring Boot"]
+  subgraph backend["backend :8080 · Spring Boot"]
     GW["대화 입구<br/>중복 키 · 동시 4건 제한"]
-    PLAN["계획 저장<br/>version 비교"]
-    SAI["Spring AI Agent<br/>/api/v1/ai/**"]
+    SAI["Spring AI Agent<br/>/api/v1/ai"]
+    PLAN["PlanService<br/>계획 저장 · version 비교"]
   end
-
-  GW -->|"/api/v1/chat (기존 경로)"| AI["ai :8000 · FastAPI<br/>LangGraph Agent, Tool, RAG"]
-  PLAN --> DB[("MySQL 8.0")]
+  FE["frontend :5500<br/>HTML · CSS · JS"] -->|"모든 요청 (JWT)"| GW
+  GW -->|"/api/v1/chat (기존 경로)"| AI["ai :8000 · FastAPI<br/>LangGraph Agent · Tool · RAG"]
+  GW -->|"새 경로"| SAI
   SAI -->|"ToolContext로 검증한 권한만 전달"| PLAN
+  PLAN --> DB[("MySQL 8.0")]
   SAI -->|"대화 기록"| DB
   AI --> EX["빗썸 · 바이낸스 · 환율 API"]
   SAI --> EX
@@ -109,10 +113,10 @@ AI 응답은 수 초에서 수십 초가 걸립니다. 그동안 같은 질문�
 
 | | 이전 (`/api/v1/chat`) | 이후 (`/api/v1/ai/**`) |
 | --- | --- | --- |
-| 계획 저장 | FastAPI가 JWT를 들고 Spring 저장 API를 다시 호출 | Spring AI Tool이 `PlanService`를 직접 호출 |
-| 사용자 권한 | 요청과 함께 AI 서버로 전달 | 서버가 검증한 권한만 `ToolContext`로 전달해, AI가 사용자 번호를 직접 다루지 않음 |
-| 대화 기록 | Python 메모리 | MySQL에 사용자별로 저장, 재기동 뒤에도 유지 |
-| 보호 장치 | 입구의 중복 키, 동시 호출 제한 | 같은 장치를 새 경로에도 그대로 적용 |
+| 계획&nbsp;저장 | FastAPI가 JWT를 들고 Spring 저장 API를 다시 호출 | Spring AI Tool이 `PlanService`를 직접 호출 |
+| 사용자&nbsp;권한 | 요청과 함께 AI 서버로 전달 | 서버가 검증한 권한만 `ToolContext`로 전달해, AI가 사용자 번호를 직접 다루지 않음 |
+| 대화&nbsp;기록 | Python 메모리 | MySQL에 사용자별로 저장, 재기동 뒤에도 유지 |
+| 보호&nbsp;장치 | 입구의 중복 키, 동시 호출 제한 | 같은 장치를 새 경로에도 그대로 적용 |
 
 1차 구현 뒤 점검에서 시세 캐시가 `synchronized` 블록 안에서 외부 HTTP를 호출해 가상 스레드가 묶일(Pinning) 위험을 확인하고 `ReentrantLock`으로 바꿨습니다.
 
