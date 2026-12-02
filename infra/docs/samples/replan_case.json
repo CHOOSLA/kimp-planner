@@ -1,0 +1,3829 @@
+{
+ "session_id": "ckre5a3ba",
+ "run_id": "ab3ea312",
+ "intent": "plan",
+ "answer": "2026년 11월 20일 17시 53분 기준으로 빗썸에서 바이낸스로 100만원 송금 시 김프 0.61% 이하인 코인은 다음과 같습니다.\n\n- LSK: 김프 -0.082% (국내 가격이 해외보다 약간 저렴함)\n  - 김프 덕분에 약 820원 유리합니다. 출금·전송 수수료가 820원보다 작아야 이득이 남습니다.\n  - 입출금 가능한 네트워크: ETH, 경보 없음\n\n- CHIP: 김프 0.49%\n  - 김프 때문에 약 4,900원 불리합니다(수수료 별도).\n  - 입출금 가능한 네트워크: ARB_ETH, 경보 없음\n\n- SYRUP: 김프 0.585%\n  - 김프 때문에 약 5,850원 불리합니다(수수료 별도).\n  - 입출금 가능한 네트워크: ETH, 경보 없음\n\n그 외 코인들은 김프가 0.61%를 초과하거나 투자 경보 지정 등으로 제외되었습니다. 일정 확인은 불가능하며, 추정이 아닌 실제 데이터입니다.\n\n※ 공개 시세로 계산한 참고 정보이며 투자·송금에 대한 전문가 조언을 대신하지 않습니다. 실제 수수료, 입출금 소요 시간, 해외 거래소 상태와 외국환 관련 규정은 실행 전에 직접 확인하세요.",
+ "conditions": {
+  "direction": "to_foreign",
+  "amount_krw": 1000000,
+  "premium_limit": 0.61
+ },
+ "recommended": [
+  {
+   "symbol": "LSK",
+   "krw_price": 188.0,
+   "usdt_price": 0.1413,
+   "premium_pct": -0.082,
+   "trade_value_24h_krw": 414285255.1372826,
+   "networks": [
+    "ETH"
+   ],
+   "warnings_checked": true,
+   "premium_effect_krw": -820,
+   "gain_krw": 820,
+   "break_even_fee_krw": 820,
+   "effect_note": "김프 덕분에 약 820원 유리. 출금·전송 수수료가 820원보다 작아야 이득이 남습니다."
+  },
+  {
+   "symbol": "CHIP",
+   "krw_price": 37.32,
+   "usdt_price": 0.02789,
+   "premium_pct": 0.49,
+   "trade_value_24h_krw": 668773849.1142359,
+   "networks": [
+    "ARB_ETH"
+   ],
+   "warnings_checked": true,
+   "premium_effect_krw": 4900,
+   "gain_krw": -4900,
+   "break_even_fee_krw": null,
+   "effect_note": "김프 때문에 약 4,900원 불리(수수료 별도)."
+  },
+  {
+   "symbol": "SYRUP",
+   "krw_price": 133.0,
+   "usdt_price": 0.0993,
+   "premium_pct": 0.585,
+   "trade_value_24h_krw": 313178499.05400485,
+   "networks": [
+    "ETH"
+   ],
+   "warnings_checked": true,
+   "premium_effect_krw": 5850,
+   "gain_krw": -5850,
+   "break_even_fee_krw": null,
+   "effect_note": "김프 때문에 약 5,850원 불리(수수료 별도)."
+  }
+ ],
+ "excluded": [
+  {
+   "symbol": "ERA",
+   "premium_pct": 1.113,
+   "reason": "김프 1.11% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "XRP",
+   "premium_pct": 1.963,
+   "reason": "김프 1.96% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "BTC",
+   "premium_pct": 1.813,
+   "reason": "김프 1.81% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ETH",
+   "premium_pct": 1.816,
+   "reason": "김프 1.82% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "MMT",
+   "premium_pct": 0.656,
+   "reason": "빗썸 투자 경보 지정 중 (SPECIFIC_ACCOUNT_HIGH_TRANSACTION)"
+  },
+  {
+   "symbol": "WLD",
+   "premium_pct": 2.16,
+   "reason": "김프 2.16% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "HUMA",
+   "premium_pct": 0.916,
+   "reason": "김프 0.92% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "SOL",
+   "premium_pct": 1.857,
+   "reason": "김프 1.86% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ENA",
+   "premium_pct": 1.852,
+   "reason": "김프 1.85% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "NEAR",
+   "premium_pct": 1.931,
+   "reason": "빗썸 투자 경보 지정 중 (DEPOSIT_AMOUNT_SUDDEN_FLUCTUATION)"
+  },
+  {
+   "symbol": "BARD",
+   "premium_pct": 1.736,
+   "reason": "김프 1.74% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "YB",
+   "premium_pct": 2.51,
+   "reason": "김프 2.51% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "PEPE",
+   "premium_pct": 1.934,
+   "reason": "김프 1.93% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "DOGE",
+   "premium_pct": 1.897,
+   "reason": "김프 1.90% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ONDO",
+   "premium_pct": 1.824,
+   "reason": "김프 1.82% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "CYBER",
+   "premium_pct": 3.548,
+   "reason": "빗썸 투자 경보 지정 중 (PRICE_DIFFERENCE_HIGH, PRICE_SUDDEN_FLUCTUATION)"
+  },
+  {
+   "symbol": "XLM",
+   "premium_pct": 1.819,
+   "reason": "김프 1.82% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "SUI",
+   "premium_pct": 1.839,
+   "reason": "김프 1.84% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "BMT",
+   "premium_pct": 0.987,
+   "reason": "김프 0.99% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "SHIB",
+   "premium_pct": 2.681,
+   "reason": "김프 2.68% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "MEGA",
+   "premium_pct": 1.768,
+   "reason": "김프 1.77% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "SKY",
+   "premium_pct": 0.936,
+   "reason": "김프 0.94% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "PENGU",
+   "premium_pct": 1.861,
+   "reason": "김프 1.86% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "VIRTUAL",
+   "premium_pct": 1.822,
+   "reason": "김프 1.82% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ADA",
+   "premium_pct": 1.973,
+   "reason": "김프 1.97% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "CFG",
+   "premium_pct": 2.105,
+   "reason": "빗썸 투자 경보 지정 중 (TRADING_VOLUME_SUDDEN_FLUCTUATION, SPECIFIC_ACCOUNT_HIGH_TRANSACTION)"
+  },
+  {
+   "symbol": "STRK",
+   "premium_pct": 1.449,
+   "reason": "빗썸 투자 경보 지정 중 (TRADING_VOLUME_SUDDEN_FLUCTUATION, DEPOSIT_AMOUNT_SUDDEN_FLUCTUATION)"
+  },
+  {
+   "symbol": "GTC",
+   "premium_pct": 1.866,
+   "reason": "빗썸 투자 경보 지정 중 (DEPOSIT_AMOUNT_SUDDEN_FLUCTUATION)"
+  },
+  {
+   "symbol": "BREV",
+   "premium_pct": 0.754,
+   "reason": "김프 0.75% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ZKC",
+   "premium_pct": 1.958,
+   "reason": "김프 1.96% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "HBAR",
+   "premium_pct": 3.503,
+   "reason": "빗썸 출금이 막혀 있어 해외로 보낼 수 없습니다."
+  },
+  {
+   "symbol": "SAPIEN",
+   "premium_pct": 2.101,
+   "reason": "김프 2.10% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "SHELL",
+   "premium_pct": 0.808,
+   "reason": "김프 0.81% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "LINEA",
+   "premium_pct": 1.26,
+   "reason": "빗썸 투자 경보 지정 중 (DEPOSIT_AMOUNT_SUDDEN_FLUCTUATION, TRADING_VOLUME_SUDDEN_FLUCTUATION)"
+  },
+  {
+   "symbol": "STEEM",
+   "premium_pct": 1.096,
+   "reason": "김프 1.10% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "LINK",
+   "premium_pct": 1.861,
+   "reason": "김프 1.86% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "TRX",
+   "premium_pct": 2.108,
+   "reason": "김프 2.11% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "SENT",
+   "premium_pct": 0.947,
+   "reason": "빗썸 투자 경보 지정 중 (TRADING_VOLUME_SUDDEN_FLUCTUATION)"
+  },
+  {
+   "symbol": "EGLD",
+   "premium_pct": 24.568,
+   "reason": "김프 24.57% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ZKP",
+   "premium_pct": 1.203,
+   "reason": "김프 1.20% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "KAIA",
+   "premium_pct": 2.066,
+   "reason": "김프 2.07% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "AVAX",
+   "premium_pct": 1.908,
+   "reason": "김프 1.91% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "BANK",
+   "premium_pct": 0.725,
+   "reason": "김프 0.72% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "INJ",
+   "premium_pct": 1.397,
+   "reason": "김프 1.40% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "UNI",
+   "premium_pct": 0.939,
+   "reason": "김프 0.94% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "WLFI",
+   "premium_pct": 0.733,
+   "reason": "김프 0.73% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "TRUMP",
+   "premium_pct": 1.072,
+   "reason": "김프 1.07% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ARB",
+   "premium_pct": 2.208,
+   "reason": "김프 2.21% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "USDC",
+   "premium_pct": 1.89,
+   "reason": "김프 1.89% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "HYPE",
+   "premium_pct": 1.912,
+   "reason": "김프 1.91% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "INIT",
+   "premium_pct": -5.843,
+   "reason": "빗썸 출금이 막혀 있어 해외로 보낼 수 없습니다."
+  },
+  {
+   "symbol": "ETC",
+   "premium_pct": 1.854,
+   "reason": "김프 1.85% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "KAT",
+   "premium_pct": 1.149,
+   "reason": "김프 1.15% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "REQ",
+   "premium_pct": 0.839,
+   "reason": "김프 0.84% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "OSMO",
+   "premium_pct": 1.062,
+   "reason": "김프 1.06% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ZRO",
+   "premium_pct": 1.362,
+   "reason": "김프 1.36% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "STX",
+   "premium_pct": 1.349,
+   "reason": "김프 1.35% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "DEXE",
+   "premium_pct": 0.626,
+   "reason": "김프 0.63% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "BCH",
+   "premium_pct": 1.927,
+   "reason": "김프 1.93% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "JUP",
+   "premium_pct": 1.806,
+   "reason": "김프 1.81% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ENS",
+   "premium_pct": 1.989,
+   "reason": "김프 1.99% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ZAMA",
+   "premium_pct": 1.391,
+   "reason": "김프 1.39% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "APT",
+   "premium_pct": 1.375,
+   "reason": "김프 1.38% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "EIGEN",
+   "premium_pct": 1.401,
+   "reason": "김프 1.40% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "MANTRA",
+   "premium_pct": 126.149,
+   "reason": "김프 126.15% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "VANA",
+   "premium_pct": 1.103,
+   "reason": "김프 1.10% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "SEI",
+   "premium_pct": 2.045,
+   "reason": "김프 2.04% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "POL",
+   "premium_pct": 1.2,
+   "reason": "김프 1.20% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "PLUME",
+   "premium_pct": 2.264,
+   "reason": "김프 2.26% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "0G",
+   "premium_pct": 1.501,
+   "reason": "김프 1.50% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "F",
+   "premium_pct": 1.3,
+   "reason": "빗썸 투자 경보 지정 중 (DEPOSIT_AMOUNT_SUDDEN_FLUCTUATION, TRADING_VOLUME_SUDDEN_FLUCTUATION)"
+  },
+  {
+   "symbol": "SPK",
+   "premium_pct": 2.138,
+   "reason": "김프 2.14% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "XPL",
+   "premium_pct": 0.881,
+   "reason": "김프 0.88% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "BLUR",
+   "premium_pct": 17.355,
+   "reason": "김프 17.36% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "AAVE",
+   "premium_pct": 1.101,
+   "reason": "김프 1.10% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "TIA",
+   "premium_pct": 1.802,
+   "reason": "김프 1.80% 가 허용 상한 0.61% 보다 높습니다."
+  },
+  {
+   "symbol": "ETHFI",
+   "premium_pct": 1.057,
+   "reason": "김프 1.06% 가 허용 상한 0.61% 보다 높습니다."
+  }
+ ],
+ "unjudged": [],
+ "basis": {
+  "basis_time": "2026-11-20T17:53:16+09:00",
+  "requested_date": "2026-11-20",
+  "is_estimated": false,
+  "estimate_note": null,
+  "fx": {
+   "rate": 1331.59,
+   "date": "2026-11-20",
+   "source": "Frankfurter 공개 기준환율"
+  },
+  "foreign_source": "Binance",
+  "not_listed": []
+ },
+ "notices": {},
+ "replans": 3,
+ "stop_reason": null,
+ "clarify": null,
+ "saved": null,
+ "error": null,
+ "schedule": null,
+ "calendar": null,
+ "insights": {},
+ "documents": null,
+ "verdict": {
+  "run_id": "ab3ea312",
+  "session_id": "ckre5a3ba",
+  "status": "경고",
+  "flags": [
+   {
+    "rule": "과다 재계획",
+    "detail": 3
+   }
+  ],
+  "events": 210,
+  "judged_at": "2026-11-20T17:53:20+09:00",
+  "diagnosis_status": "진행 중",
+  "diagnosis": null,
+  "diagnosed_at": null
+ },
+ "elapsed_ms": 5487,
+ "trace": [
+  {
+   "seq": 213,
+   "event": "session.start",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:14.828+09:00",
+   "payload": {
+    "user": "빗썸에서 바이낸스로 100만원 옮길 건데 김프 0.61% 이하인 코인 찾아줘"
+   }
+  },
+  {
+   "seq": 214,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:14.840+09:00",
+   "payload": {
+    "step": "analyze"
+   }
+  },
+  {
+   "seq": 215,
+   "event": "decision",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.196+09:00",
+   "payload": {
+    "kind": "intent",
+    "intent": "plan",
+    "reason": "사용자가 빗썸에서 바이낸스로 100만원 송금할 때 김프가 0.61% 이하인 코인을 찾고자 함",
+    "tools": [
+     "get_premium_candidates"
+    ],
+    "extracted": {
+     "direction": "to_foreign",
+     "amount_krw": 1000000,
+     "premium_limit": 0.61
+    },
+    "conditions": {
+     "direction": "to_foreign",
+     "amount_krw": 1000000,
+     "premium_limit": 0.61
+    }
+   }
+  },
+  {
+   "seq": 216,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.203+09:00",
+   "payload": {
+    "step": "analyze"
+   }
+  },
+  {
+   "seq": 217,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.208+09:00",
+   "payload": {
+    "step": "plan"
+   }
+  },
+  {
+   "seq": 218,
+   "event": "plan",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.212+09:00",
+   "payload": {
+    "round": 0,
+    "tools": [
+     "get_premium_candidates",
+     "get_transfer_status"
+    ],
+    "args": {
+     "get_premium_candidates": {
+      "limit": 10,
+      "exclude": []
+     }
+    }
+   }
+  },
+  {
+   "seq": 219,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.216+09:00",
+   "payload": {
+    "step": "plan"
+   }
+  },
+  {
+   "seq": 220,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.219+09:00",
+   "payload": {
+    "step": "execute"
+   }
+  },
+  {
+   "seq": 221,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.223+09:00",
+   "payload": {
+    "tool": "get_premium_candidates",
+    "args": {
+     "limit": 10,
+     "exclude": []
+    }
+   }
+  },
+  {
+   "seq": 222,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.241+09:00",
+   "payload": {
+    "tool": "get_premium_candidates",
+    "ok": true,
+    "duration_ms": 13,
+    "code": null,
+    "summary": {
+     "candidates": [
+      "ERA",
+      "XRP",
+      "BTC",
+      "ETH",
+      "MMT",
+      "WLD",
+      "HUMA",
+      "SOL",
+      "ENA",
+      "NEAR"
+     ],
+     "is_estimated": false
+    }
+   }
+  },
+  {
+   "seq": 223,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.245+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ERA"
+    }
+   }
+  },
+  {
+   "seq": 224,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.250+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 225,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.255+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "XRP"
+    }
+   }
+  },
+  {
+   "seq": 226,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.258+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 227,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.262+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "BTC"
+    }
+   }
+  },
+  {
+   "seq": 228,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.266+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 229,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.269+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ETH"
+    }
+   }
+  },
+  {
+   "seq": 230,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.273+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 231,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.277+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "MMT"
+    }
+   }
+  },
+  {
+   "seq": 232,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.281+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 1
+    }
+   }
+  },
+  {
+   "seq": 233,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.286+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "WLD"
+    }
+   }
+  },
+  {
+   "seq": 234,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.290+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 235,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.293+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "HUMA"
+    }
+   }
+  },
+  {
+   "seq": 236,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.297+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 237,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.302+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SOL"
+    }
+   }
+  },
+  {
+   "seq": 238,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.305+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 239,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.309+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ENA"
+    }
+   }
+  },
+  {
+   "seq": 240,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.312+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 241,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.318+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "NEAR"
+    }
+   }
+  },
+  {
+   "seq": 242,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.321+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 1
+    }
+   }
+  },
+  {
+   "seq": 243,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.325+09:00",
+   "payload": {
+    "step": "execute"
+   }
+  },
+  {
+   "seq": 244,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.330+09:00",
+   "payload": {
+    "step": "judge"
+   }
+  },
+  {
+   "seq": 245,
+   "event": "decision",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.334+09:00",
+   "payload": {
+    "kind": "judge",
+    "satisfied": 0,
+    "excluded": 10,
+    "unjudged": 0,
+    "recommended": [],
+    "schedule": null
+   }
+  },
+  {
+   "seq": 246,
+   "event": "decision",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.338+09:00",
+   "payload": {
+    "kind": "replan",
+    "round": 1,
+    "reason": "조건 충족 후보 0개 → 이미 본 10개를 빼고 다음 거래대금 순위로 후보를 넓힌다"
+   }
+  },
+  {
+   "seq": 247,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.341+09:00",
+   "payload": {
+    "step": "judge"
+   }
+  },
+  {
+   "seq": 248,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.346+09:00",
+   "payload": {
+    "step": "plan"
+   }
+  },
+  {
+   "seq": 249,
+   "event": "plan",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.350+09:00",
+   "payload": {
+    "round": 1,
+    "tools": [
+     "get_premium_candidates",
+     "get_transfer_status"
+    ],
+    "args": {
+     "get_premium_candidates": {
+      "limit": 10,
+      "exclude": [
+       "BTC",
+       "ENA",
+       "ERA",
+       "ETH",
+       "HUMA",
+       "MMT",
+       "NEAR",
+       "SOL",
+       "WLD",
+       "XRP"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "seq": 250,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.355+09:00",
+   "payload": {
+    "step": "plan"
+   }
+  },
+  {
+   "seq": 251,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.359+09:00",
+   "payload": {
+    "step": "execute"
+   }
+  },
+  {
+   "seq": 252,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.363+09:00",
+   "payload": {
+    "tool": "get_premium_candidates",
+    "args": {
+     "limit": 10,
+     "exclude": [
+      "BTC",
+      "ENA",
+      "ERA",
+      "ETH",
+      "HUMA",
+      "MMT",
+      "NEAR",
+      "SOL",
+      "WLD",
+      "XRP"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 253,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.367+09:00",
+   "payload": {
+    "tool": "get_premium_candidates",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "candidates": [
+      "BARD",
+      "YB",
+      "PEPE",
+      "DOGE",
+      "ONDO",
+      "CYBER",
+      "XLM",
+      "SUI",
+      "BMT",
+      "SHIB"
+     ],
+     "is_estimated": false
+    }
+   }
+  },
+  {
+   "seq": 254,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.371+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "BARD"
+    }
+   }
+  },
+  {
+   "seq": 255,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.375+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 256,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.379+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "YB"
+    }
+   }
+  },
+  {
+   "seq": 257,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.384+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 258,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.387+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "PEPE"
+    }
+   }
+  },
+  {
+   "seq": 259,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.390+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 260,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.395+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "DOGE"
+    }
+   }
+  },
+  {
+   "seq": 261,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.399+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 262,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.403+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ONDO"
+    }
+   }
+  },
+  {
+   "seq": 263,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.407+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 264,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.420+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "CYBER"
+    }
+   }
+  },
+  {
+   "seq": 265,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.424+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 2
+    }
+   }
+  },
+  {
+   "seq": 266,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.428+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "XLM"
+    }
+   }
+  },
+  {
+   "seq": 267,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.433+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 268,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.437+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SUI"
+    }
+   }
+  },
+  {
+   "seq": 269,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.440+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 270,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.444+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "BMT"
+    }
+   }
+  },
+  {
+   "seq": 271,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.448+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 272,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.453+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SHIB"
+    }
+   }
+  },
+  {
+   "seq": 273,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.457+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 274,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.462+09:00",
+   "payload": {
+    "step": "execute"
+   }
+  },
+  {
+   "seq": 275,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.466+09:00",
+   "payload": {
+    "step": "judge"
+   }
+  },
+  {
+   "seq": 276,
+   "event": "decision",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.470+09:00",
+   "payload": {
+    "kind": "judge",
+    "satisfied": 0,
+    "excluded": 20,
+    "unjudged": 0,
+    "recommended": [],
+    "schedule": null
+   }
+  },
+  {
+   "seq": 277,
+   "event": "decision",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.474+09:00",
+   "payload": {
+    "kind": "replan",
+    "round": 2,
+    "reason": "조건 충족 후보 0개 → 이미 본 20개를 빼고 다음 거래대금 순위로 후보를 넓힌다"
+   }
+  },
+  {
+   "seq": 278,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.478+09:00",
+   "payload": {
+    "step": "judge"
+   }
+  },
+  {
+   "seq": 279,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.482+09:00",
+   "payload": {
+    "step": "plan"
+   }
+  },
+  {
+   "seq": 280,
+   "event": "plan",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.486+09:00",
+   "payload": {
+    "round": 2,
+    "tools": [
+     "get_premium_candidates",
+     "get_transfer_status"
+    ],
+    "args": {
+     "get_premium_candidates": {
+      "limit": 20,
+      "exclude": [
+       "BARD",
+       "BMT",
+       "BTC",
+       "CYBER",
+       "DOGE",
+       "ENA",
+       "ERA",
+       "ETH",
+       "HUMA",
+       "MMT",
+       "NEAR",
+       "ONDO",
+       "PEPE",
+       "SHIB",
+       "SOL",
+       "SUI",
+       "WLD",
+       "XLM",
+       "XRP",
+       "YB"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "seq": 281,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.491+09:00",
+   "payload": {
+    "step": "plan"
+   }
+  },
+  {
+   "seq": 282,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.494+09:00",
+   "payload": {
+    "step": "execute"
+   }
+  },
+  {
+   "seq": 283,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.499+09:00",
+   "payload": {
+    "tool": "get_premium_candidates",
+    "args": {
+     "limit": 20,
+     "exclude": [
+      "BARD",
+      "BMT",
+      "BTC",
+      "CYBER",
+      "DOGE",
+      "ENA",
+      "ERA",
+      "ETH",
+      "HUMA",
+      "MMT",
+      "NEAR",
+      "ONDO",
+      "PEPE",
+      "SHIB",
+      "SOL",
+      "SUI",
+      "WLD",
+      "XLM",
+      "XRP",
+      "YB"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 284,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.503+09:00",
+   "payload": {
+    "tool": "get_premium_candidates",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "candidates": [
+      "MEGA",
+      "SKY",
+      "PENGU",
+      "VIRTUAL",
+      "ADA",
+      "CFG",
+      "STRK",
+      "GTC",
+      "BREV",
+      "ZKC",
+      "HBAR",
+      "SAPIEN",
+      "SHELL",
+      "LINEA",
+      "STEEM",
+      "LINK",
+      "TRX",
+      "SENT",
+      "EGLD",
+      "ZKP"
+     ],
+     "is_estimated": false
+    }
+   }
+  },
+  {
+   "seq": 285,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.507+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "MEGA"
+    }
+   }
+  },
+  {
+   "seq": 286,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.511+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 287,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.515+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SKY"
+    }
+   }
+  },
+  {
+   "seq": 288,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.520+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 289,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.524+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "PENGU"
+    }
+   }
+  },
+  {
+   "seq": 290,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.527+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 291,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.533+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "VIRTUAL"
+    }
+   }
+  },
+  {
+   "seq": 292,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.537+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 293,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.541+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ADA"
+    }
+   }
+  },
+  {
+   "seq": 294,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.544+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 295,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.549+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "CFG"
+    }
+   }
+  },
+  {
+   "seq": 296,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.554+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 2
+    }
+   }
+  },
+  {
+   "seq": 297,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.558+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "STRK"
+    }
+   }
+  },
+  {
+   "seq": 298,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.562+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 2
+    }
+   }
+  },
+  {
+   "seq": 299,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.566+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "GTC"
+    }
+   }
+  },
+  {
+   "seq": 300,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.570+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 1
+    }
+   }
+  },
+  {
+   "seq": 301,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.575+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "BREV"
+    }
+   }
+  },
+  {
+   "seq": 302,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.580+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 303,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.585+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ZKC"
+    }
+   }
+  },
+  {
+   "seq": 304,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.588+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 305,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.592+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "HBAR"
+    }
+   }
+  },
+  {
+   "seq": 306,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.597+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": false,
+     "deposit_ok": false,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 307,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.600+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SAPIEN"
+    }
+   }
+  },
+  {
+   "seq": 308,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.605+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 309,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.608+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SHELL"
+    }
+   }
+  },
+  {
+   "seq": 310,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.614+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 311,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.618+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "LINEA"
+    }
+   }
+  },
+  {
+   "seq": 312,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.623+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 2
+    }
+   }
+  },
+  {
+   "seq": 313,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.628+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "STEEM"
+    }
+   }
+  },
+  {
+   "seq": 314,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.632+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 315,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.635+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "LINK"
+    }
+   }
+  },
+  {
+   "seq": 316,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.639+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 317,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.644+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "TRX"
+    }
+   }
+  },
+  {
+   "seq": 318,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.648+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 319,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.653+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SENT"
+    }
+   }
+  },
+  {
+   "seq": 320,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.656+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 1
+    }
+   }
+  },
+  {
+   "seq": 321,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.660+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "EGLD"
+    }
+   }
+  },
+  {
+   "seq": 322,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.665+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": false,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 323,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.669+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ZKP"
+    }
+   }
+  },
+  {
+   "seq": 324,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.673+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 325,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.676+09:00",
+   "payload": {
+    "step": "execute"
+   }
+  },
+  {
+   "seq": 326,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.681+09:00",
+   "payload": {
+    "step": "judge"
+   }
+  },
+  {
+   "seq": 327,
+   "event": "decision",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.686+09:00",
+   "payload": {
+    "kind": "judge",
+    "satisfied": 0,
+    "excluded": 40,
+    "unjudged": 0,
+    "recommended": [],
+    "schedule": null
+   }
+  },
+  {
+   "seq": 328,
+   "event": "decision",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.689+09:00",
+   "payload": {
+    "kind": "replan",
+    "round": 3,
+    "reason": "조건 충족 후보 0개 → 이미 본 40개를 빼고 다음 거래대금 순위로 후보를 넓힌다"
+   }
+  },
+  {
+   "seq": 329,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.694+09:00",
+   "payload": {
+    "step": "judge"
+   }
+  },
+  {
+   "seq": 330,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.698+09:00",
+   "payload": {
+    "step": "plan"
+   }
+  },
+  {
+   "seq": 331,
+   "event": "plan",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.702+09:00",
+   "payload": {
+    "round": 3,
+    "tools": [
+     "get_premium_candidates",
+     "get_transfer_status"
+    ],
+    "args": {
+     "get_premium_candidates": {
+      "limit": 40,
+      "exclude": [
+       "ADA",
+       "BARD",
+       "BMT",
+       "BREV",
+       "BTC",
+       "CFG",
+       "CYBER",
+       "DOGE",
+       "EGLD",
+       "ENA",
+       "ERA",
+       "ETH",
+       "GTC",
+       "HBAR",
+       "HUMA",
+       "LINEA",
+       "LINK",
+       "MEGA",
+       "MMT",
+       "NEAR",
+       "ONDO",
+       "PENGU",
+       "PEPE",
+       "SAPIEN",
+       "SENT",
+       "SHELL",
+       "SHIB",
+       "SKY",
+       "SOL",
+       "STEEM",
+       "STRK",
+       "SUI",
+       "TRX",
+       "VIRTUAL",
+       "WLD",
+       "XLM",
+       "XRP",
+       "YB",
+       "ZKC",
+       "ZKP"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "seq": 332,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.705+09:00",
+   "payload": {
+    "step": "plan"
+   }
+  },
+  {
+   "seq": 333,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.710+09:00",
+   "payload": {
+    "step": "execute"
+   }
+  },
+  {
+   "seq": 334,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.714+09:00",
+   "payload": {
+    "tool": "get_premium_candidates",
+    "args": {
+     "limit": 40,
+     "exclude": [
+      "ADA",
+      "BARD",
+      "BMT",
+      "BREV",
+      "BTC",
+      "CFG",
+      "CYBER",
+      "DOGE",
+      "EGLD",
+      "ENA",
+      "ERA",
+      "ETH",
+      "GTC",
+      "HBAR",
+      "HUMA",
+      "LINEA",
+      "LINK",
+      "MEGA",
+      "MMT",
+      "NEAR",
+      "ONDO",
+      "PENGU",
+      "PEPE",
+      "SAPIEN",
+      "SENT",
+      "SHELL",
+      "SHIB",
+      "SKY",
+      "SOL",
+      "STEEM",
+      "STRK",
+      "SUI",
+      "TRX",
+      "VIRTUAL",
+      "WLD",
+      "XLM",
+      "XRP",
+      "YB",
+      "ZKC",
+      "ZKP"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 335,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.719+09:00",
+   "payload": {
+    "tool": "get_premium_candidates",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "candidates": [
+      "KAIA",
+      "CHIP",
+      "AVAX",
+      "BANK",
+      "INJ",
+      "UNI",
+      "WLFI",
+      "TRUMP",
+      "ARB",
+      "USDC",
+      "HYPE",
+      "INIT",
+      "ETC",
+      "KAT",
+      "REQ",
+      "OSMO",
+      "ZRO",
+      "STX",
+      "DEXE",
+      "BCH",
+      "LSK",
+      "JUP",
+      "ENS",
+      "ZAMA",
+      "APT",
+      "EIGEN",
+      "MANTRA",
+      "VANA",
+      "SEI",
+      "POL",
+      "PLUME",
+      "SYRUP",
+      "0G",
+      "F",
+      "SPK",
+      "XPL",
+      "BLUR",
+      "AAVE",
+      "TIA",
+      "ETHFI"
+     ],
+     "is_estimated": false
+    }
+   }
+  },
+  {
+   "seq": 336,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.723+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "KAIA"
+    }
+   }
+  },
+  {
+   "seq": 337,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.727+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 338,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.732+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "CHIP"
+    }
+   }
+  },
+  {
+   "seq": 339,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.736+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 340,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.740+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "AVAX"
+    }
+   }
+  },
+  {
+   "seq": 341,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.744+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 342,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.748+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "BANK"
+    }
+   }
+  },
+  {
+   "seq": 343,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.753+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 344,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.757+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "INJ"
+    }
+   }
+  },
+  {
+   "seq": 345,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.761+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 346,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.765+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "UNI"
+    }
+   }
+  },
+  {
+   "seq": 347,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.769+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 348,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.773+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "WLFI"
+    }
+   }
+  },
+  {
+   "seq": 349,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.777+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 350,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.781+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "TRUMP"
+    }
+   }
+  },
+  {
+   "seq": 351,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.784+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 352,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.789+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ARB"
+    }
+   }
+  },
+  {
+   "seq": 353,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.793+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 354,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.799+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "USDC"
+    }
+   }
+  },
+  {
+   "seq": 355,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.803+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 356,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.807+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "HYPE"
+    }
+   }
+  },
+  {
+   "seq": 357,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.812+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 358,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.816+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "INIT"
+    }
+   }
+  },
+  {
+   "seq": 359,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.820+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": false,
+     "deposit_ok": false,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 360,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.824+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ETC"
+    }
+   }
+  },
+  {
+   "seq": 361,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.827+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 362,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.831+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "KAT"
+    }
+   }
+  },
+  {
+   "seq": 363,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.835+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 364,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.840+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "REQ"
+    }
+   }
+  },
+  {
+   "seq": 365,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.844+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 366,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.848+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "OSMO"
+    }
+   }
+  },
+  {
+   "seq": 367,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.852+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 368,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.855+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ZRO"
+    }
+   }
+  },
+  {
+   "seq": 369,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.860+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 370,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.864+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "STX"
+    }
+   }
+  },
+  {
+   "seq": 371,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.868+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 372,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.871+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "DEXE"
+    }
+   }
+  },
+  {
+   "seq": 373,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.875+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 374,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.879+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "BCH"
+    }
+   }
+  },
+  {
+   "seq": 375,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.884+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 376,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.888+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "LSK"
+    }
+   }
+  },
+  {
+   "seq": 377,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.892+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 378,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.896+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "JUP"
+    }
+   }
+  },
+  {
+   "seq": 379,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.900+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 380,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.903+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ENS"
+    }
+   }
+  },
+  {
+   "seq": 381,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.907+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 382,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.911+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ZAMA"
+    }
+   }
+  },
+  {
+   "seq": 383,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.916+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 384,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.920+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "APT"
+    }
+   }
+  },
+  {
+   "seq": 385,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.923+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 386,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.928+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "EIGEN"
+    }
+   }
+  },
+  {
+   "seq": 387,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.932+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 388,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.935+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "MANTRA"
+    }
+   }
+  },
+  {
+   "seq": 389,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.940+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": false,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 390,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.943+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "VANA"
+    }
+   }
+  },
+  {
+   "seq": 391,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.948+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 392,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.952+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SEI"
+    }
+   }
+  },
+  {
+   "seq": 393,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.956+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 394,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.959+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "POL"
+    }
+   }
+  },
+  {
+   "seq": 395,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.963+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 396,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.967+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "PLUME"
+    }
+   }
+  },
+  {
+   "seq": 397,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.971+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 398,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.975+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SYRUP"
+    }
+   }
+  },
+  {
+   "seq": 399,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.978+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 400,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.983+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "0G"
+    }
+   }
+  },
+  {
+   "seq": 401,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.987+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 402,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.992+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "F"
+    }
+   }
+  },
+  {
+   "seq": 403,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.996+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 2
+    }
+   }
+  },
+  {
+   "seq": 404,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:16.999+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SPK"
+    }
+   }
+  },
+  {
+   "seq": 405,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.004+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 406,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.008+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "XPL"
+    }
+   }
+  },
+  {
+   "seq": 407,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.011+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 408,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.015+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "BLUR"
+    }
+   }
+  },
+  {
+   "seq": 409,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.019+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": false,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 410,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.023+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "AAVE"
+    }
+   }
+  },
+  {
+   "seq": 411,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.028+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 412,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.031+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "TIA"
+    }
+   }
+  },
+  {
+   "seq": 413,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.036+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 414,
+   "event": "tool.call",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.039+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ETHFI"
+    }
+   }
+  },
+  {
+   "seq": 415,
+   "event": "tool.result",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.044+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 416,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.050+09:00",
+   "payload": {
+    "step": "execute"
+   }
+  },
+  {
+   "seq": 417,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.054+09:00",
+   "payload": {
+    "step": "judge"
+   }
+  },
+  {
+   "seq": 418,
+   "event": "decision",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.059+09:00",
+   "payload": {
+    "kind": "judge",
+    "satisfied": 3,
+    "excluded": 77,
+    "unjudged": 0,
+    "recommended": [
+     "LSK",
+     "CHIP",
+     "SYRUP"
+    ],
+    "schedule": null
+   }
+  },
+  {
+   "seq": 419,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.063+09:00",
+   "payload": {
+    "step": "judge"
+   }
+  },
+  {
+   "seq": 420,
+   "event": "step.enter",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:17.067+09:00",
+   "payload": {
+    "step": "respond"
+   }
+  },
+  {
+   "seq": 421,
+   "event": "step.exit",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:20.310+09:00",
+   "payload": {
+    "step": "respond"
+   }
+  },
+  {
+   "seq": 422,
+   "event": "session.end",
+   "session_id": "ckre5a3ba",
+   "run_id": "ab3ea312",
+   "ts": "2026-11-20T17:53:20.314+09:00",
+   "payload": {
+    "elapsed_ms": 5487,
+    "replans": 3,
+    "answer": "2026년 11월 20일 17시 53분 기준으로 빗썸에서 바이낸스로 100만원 송금 시 김프 0.61% 이하인 코인은 다음과 같습니다.\n\n- L"
+   }
+  }
+ ]
+}

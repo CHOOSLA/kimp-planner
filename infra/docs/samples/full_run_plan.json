@@ -1,0 +1,707 @@
+{
+ "session_id": "ckabc9801",
+ "run_id": "61784ee2",
+ "intent": "plan",
+ "answer": "2026년 11월 20일 17시 52분 기준 시세로, 2026년 11월 23일 오후 2시부터 5시 사이 300만원을 바이낸스로 송금할 때 김프 3% 이하인 코인은 다음과 같습니다.\n\n- HUMA: 김프 0.916%, 김프 때문에 약 27,480원 불리(수수료 별도), 입출금 가능한 네트워크는 SOL이며 경보 없음.\n- ETH: 김프 1.79%, 김프 때문에 약 53,700원 불리(수수료 별도), 입출금 가능한 네트워크는 ETH, ARB_ETH, OP_ETH이며 경보 없음.\n- BTC: 김프 1.809%, 김프 때문에 약 54,270원 불리(수수료 별도), 입출금 가능한 네트워크는 BTC이며 경보 없음.\n\nMMT와 NEAR는 빗썸 투자 경보 지정 중이라 제외했습니다.\n\n일정은 오후 2시부터 5시 사이에 겹침 없이 비어 있어 송금 계획에 문제 없습니다.\n\n참고로 2026년 11월 23일 시세는 미리 알 수 없어 지금 시세로 계산한 점 알려드립니다. 실행 시점 김프는 달라질 수 있습니다.\n\n※ 공개 시세로 계산한 참고 정보이며 투자·송금에 대한 전문가 조언을 대신하지 않습니다. 실제 수수료, 입출금 소요 시간, 해외 거래소 상태와 외국환 관련 규정은 실행 전에 직접 확인하세요.",
+ "conditions": {
+  "direction": "to_foreign",
+  "amount_krw": 3000000,
+  "plan_date": "2026-11-23",
+  "start_time": "14:00",
+  "end_time": "17:00",
+  "premium_limit": 3.0
+ },
+ "recommended": [
+  {
+   "symbol": "HUMA",
+   "krw_price": 12.43,
+   "usdt_price": 0.00925,
+   "premium_pct": 0.916,
+   "trade_value_24h_krw": 8499030222.954785,
+   "networks": [
+    "SOL"
+   ],
+   "warnings_checked": true,
+   "premium_effect_krw": 27480,
+   "gain_krw": -27480,
+   "break_even_fee_krw": null,
+   "effect_note": "김프 때문에 약 27,480원 불리(수수료 별도)."
+  },
+  {
+   "symbol": "ETH",
+   "krw_price": 2379000.0,
+   "usdt_price": 1755.16,
+   "premium_pct": 1.79,
+   "trade_value_24h_krw": 28278153158.461437,
+   "networks": [
+    "ETH",
+    "ARB_ETH",
+    "OP_ETH"
+   ],
+   "warnings_checked": true,
+   "premium_effect_krw": 53700,
+   "gain_krw": -53700,
+   "break_even_fee_krw": null,
+   "effect_note": "김프 때문에 약 53,700원 불리(수수료 별도)."
+  },
+  {
+   "symbol": "BTC",
+   "krw_price": 83940000.0,
+   "usdt_price": 61917.27,
+   "premium_pct": 1.809,
+   "trade_value_24h_krw": 54267319321.14231,
+   "networks": [
+    "BTC"
+   ],
+   "warnings_checked": true,
+   "premium_effect_krw": 54270,
+   "gain_krw": -54270,
+   "break_even_fee_krw": null,
+   "effect_note": "김프 때문에 약 54,270원 불리(수수료 별도)."
+  }
+ ],
+ "excluded": [
+  {
+   "symbol": "MMT",
+   "premium_pct": 0.76,
+   "reason": "빗썸 투자 경보 지정 중 (SPECIFIC_ACCOUNT_HIGH_TRANSACTION)"
+  },
+  {
+   "symbol": "NEAR",
+   "premium_pct": 1.905,
+   "reason": "빗썸 투자 경보 지정 중 (DEPOSIT_AMOUNT_SUDDEN_FLUCTUATION)"
+  }
+ ],
+ "unjudged": [],
+ "basis": {
+  "basis_time": "2026-11-20T17:52:59+09:00",
+  "requested_date": "2026-11-23",
+  "is_estimated": true,
+  "estimate_note": "2026-11-23 시세는 미리 알 수 없어 지금 시세로 계산했습니다. 실행 시점 김프는 달라집니다.",
+  "fx": {
+   "rate": 1331.59,
+   "date": "2026-11-20",
+   "source": "Frankfurter 공개 기준환율"
+  },
+  "foreign_source": "Binance",
+  "not_listed": []
+ },
+ "notices": {},
+ "replans": 0,
+ "stop_reason": null,
+ "clarify": null,
+ "saved": null,
+ "error": null,
+ "schedule": {
+  "checked": true,
+  "window": "14:00~17:00",
+  "conflict": false,
+  "busy": [],
+  "free": [
+   "14:00~17:00"
+  ],
+  "blocked": false
+ },
+ "calendar": null,
+ "insights": {},
+ "documents": null,
+ "verdict": {
+  "run_id": "61784ee2",
+  "session_id": "ckabc9801",
+  "status": "정상",
+  "flags": [],
+  "events": 39,
+  "judged_at": "2026-11-20T17:53:02+09:00",
+  "diagnosis_status": "없음",
+  "diagnosis": null,
+  "diagnosed_at": null
+ },
+ "elapsed_ms": 4661,
+ "trace": [
+  {
+   "seq": 81,
+   "event": "session.start",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:57.673+09:00",
+   "payload": {
+    "user": "2026-11-23 오후 2시부터 5시 사이에 300만원을 바이낸스로 옮기려는데 김프 3% 이하인 코인 찾아줘"
+   }
+  },
+  {
+   "seq": 82,
+   "event": "step.enter",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:57.683+09:00",
+   "payload": {
+    "step": "analyze"
+   }
+  },
+  {
+   "seq": 83,
+   "event": "decision",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.271+09:00",
+   "payload": {
+    "kind": "intent",
+    "intent": "plan",
+    "reason": "사용자가 2026-11-23 오후 2시부터 5시 사이에 300만원을 바이낸스로 송금하려고 하며, 김프 3% 이하인 코인을 찾고자 함",
+    "tools": [
+     "get_premium_candidates"
+    ],
+    "extracted": {
+     "direction": "to_foreign",
+     "amount_krw": 3000000,
+     "plan_date": "2026-11-23",
+     "start_time": "14:00",
+     "end_time": "17:00",
+     "premium_limit": 3.0
+    },
+    "conditions": {
+     "direction": "to_foreign",
+     "amount_krw": 3000000,
+     "plan_date": "2026-11-23",
+     "start_time": "14:00",
+     "end_time": "17:00",
+     "premium_limit": 3.0
+    }
+   }
+  },
+  {
+   "seq": 84,
+   "event": "step.exit",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.279+09:00",
+   "payload": {
+    "step": "analyze"
+   }
+  },
+  {
+   "seq": 85,
+   "event": "step.enter",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.288+09:00",
+   "payload": {
+    "step": "plan"
+   }
+  },
+  {
+   "seq": 86,
+   "event": "plan",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.296+09:00",
+   "payload": {
+    "round": 0,
+    "tools": [
+     "get_free_busy",
+     "get_premium_candidates",
+     "get_transfer_status"
+    ],
+    "args": {
+     "get_free_busy": {
+      "date": "2026-11-23"
+     },
+     "get_premium_candidates": {
+      "limit": 10,
+      "exclude": [],
+      "target_date": "2026-11-23"
+     }
+    }
+   }
+  },
+  {
+   "seq": 87,
+   "event": "step.exit",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.303+09:00",
+   "payload": {
+    "step": "plan"
+   }
+  },
+  {
+   "seq": 88,
+   "event": "step.enter",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.308+09:00",
+   "payload": {
+    "step": "execute"
+   }
+  },
+  {
+   "seq": 89,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.312+09:00",
+   "payload": {
+    "tool": "get_free_busy",
+    "args": {
+     "date": "2026-11-23"
+    }
+   }
+  },
+  {
+   "seq": 90,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.316+09:00",
+   "payload": {
+    "tool": "get_free_busy",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "busy": 0
+    }
+   }
+  },
+  {
+   "seq": 91,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.321+09:00",
+   "payload": {
+    "tool": "get_premium_candidates",
+    "args": {
+     "limit": 10,
+     "exclude": [],
+     "target_date": "2026-11-23"
+    }
+   }
+  },
+  {
+   "seq": 92,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.374+09:00",
+   "payload": {
+    "tool": "get_premium_candidates",
+    "ok": true,
+    "duration_ms": 49,
+    "code": null,
+    "summary": {
+     "candidates": [
+      "ERA",
+      "XRP",
+      "BTC",
+      "ETH",
+      "MMT",
+      "WLD",
+      "HUMA",
+      "SOL",
+      "ENA",
+      "NEAR"
+     ],
+     "is_estimated": true
+    }
+   }
+  },
+  {
+   "seq": 93,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.379+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ERA"
+    }
+   }
+  },
+  {
+   "seq": 94,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.384+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 95,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.388+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "XRP"
+    }
+   }
+  },
+  {
+   "seq": 96,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.391+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 97,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.396+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "BTC"
+    }
+   }
+  },
+  {
+   "seq": 98,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.401+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 99,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.404+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ETH"
+    }
+   }
+  },
+  {
+   "seq": 100,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.408+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 101,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.412+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "MMT"
+    }
+   }
+  },
+  {
+   "seq": 102,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.416+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 1
+    }
+   }
+  },
+  {
+   "seq": 103,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.421+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "WLD"
+    }
+   }
+  },
+  {
+   "seq": 104,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.426+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 105,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.429+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "HUMA"
+    }
+   }
+  },
+  {
+   "seq": 106,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.434+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 107,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.438+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "SOL"
+    }
+   }
+  },
+  {
+   "seq": 108,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.443+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 109,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.448+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "ENA"
+    }
+   }
+  },
+  {
+   "seq": 110,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.451+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 0
+    }
+   }
+  },
+  {
+   "seq": 111,
+   "event": "tool.call",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.456+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "args": {
+     "symbol": "NEAR"
+    }
+   }
+  },
+  {
+   "seq": 112,
+   "event": "tool.result",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.460+09:00",
+   "payload": {
+    "tool": "get_transfer_status",
+    "ok": true,
+    "duration_ms": 0,
+    "code": null,
+    "summary": {
+     "withdrawal_ok": true,
+     "deposit_ok": true,
+     "warnings": 1
+    }
+   }
+  },
+  {
+   "seq": 113,
+   "event": "step.exit",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.465+09:00",
+   "payload": {
+    "step": "execute"
+   }
+  },
+  {
+   "seq": 114,
+   "event": "step.enter",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.468+09:00",
+   "payload": {
+    "step": "judge"
+   }
+  },
+  {
+   "seq": 115,
+   "event": "decision",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.473+09:00",
+   "payload": {
+    "kind": "judge",
+    "satisfied": 8,
+    "excluded": 2,
+    "unjudged": 0,
+    "recommended": [
+     "HUMA",
+     "ETH",
+     "BTC"
+    ],
+    "schedule": {
+     "checked": true,
+     "conflict": false,
+     "free": [
+      "14:00~17:00"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 116,
+   "event": "step.exit",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.476+09:00",
+   "payload": {
+    "step": "judge"
+   }
+  },
+  {
+   "seq": 117,
+   "event": "step.enter",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:52:59.481+09:00",
+   "payload": {
+    "step": "respond"
+   }
+  },
+  {
+   "seq": 118,
+   "event": "step.exit",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:53:02.328+09:00",
+   "payload": {
+    "step": "respond"
+   }
+  },
+  {
+   "seq": 119,
+   "event": "session.end",
+   "session_id": "ckabc9801",
+   "run_id": "61784ee2",
+   "ts": "2026-11-20T17:53:02.334+09:00",
+   "payload": {
+    "elapsed_ms": 4661,
+    "replans": 0,
+    "answer": "2026년 11월 20일 17시 52분 기준 시세로, 2026년 11월 23일 오후 2시부터 5시 사이 300만원을 바이낸스로 송금할 때 김프 "
+   }
+  }
+ ]
+}
