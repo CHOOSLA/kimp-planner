@@ -179,7 +179,7 @@ MySQL 8.0에 `kimp_planner` 데이터베이스를 만들어 둡니다. (기본 �
 
 ## 7. 함께 동작하는 다른 저장소 (`kimplanner_10`)
 
-- **Frontend**: [kimplanner_10/frontend](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/frontend)
-- **Backend** (현재 저장소): [kimplanner_10/backend](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/backend)
-- **AI Server**: [kimplanner_10/ai](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/ai)
-- **Infra & Docs**: [kimplanner_10/infra](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/infra)
+- **Frontend**: [frontend/](../frontend/)
+- **Backend** (현재 저장소): [backend/](../backend/)
+- **AI Server**: [ai/](../ai/)
+- **Infra & Docs**: [infra/](../infra/)

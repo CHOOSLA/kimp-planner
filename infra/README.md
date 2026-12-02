@@ -270,10 +270,10 @@ FinalProject/                   ← 4개 저장소를 같은 폴더 아래 나�
 
 각 저장소의 자세한 구조와 실행법은 개별 README에서도 확인할 수 있습니다.
 
-- **Frontend**: [kimplanner_10/frontend](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/frontend)
-- **Backend**: [kimplanner_10/backend](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/backend)
-- **AI Server**: [kimplanner_10/ai](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/ai)
-- **Infra & Docs**: [kimplanner_10/infra](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/infra)
+- **Frontend**: [frontend/](../frontend/)
+- **Backend**: [backend/](../backend/)
+- **AI Server**: [ai/](../ai/)
+- **Infra & Docs**: [infra/](../infra/)
 
 ---
 
@@ -284,15 +284,13 @@ FinalProject/                   ← 4개 저장소를 같은 폴더 아래 나�
 - **방법 A (로컬 실행)**: Python 3.12, Java(JDK) 21, MySQL 8.0
 - **방법 B (Docker 실행)**: Docker Desktop만 있으면 Java·Python·MySQL을 따로 설치하지 않아도 됩니다!
 
-### 1단계: 4개 저장소를 같은 폴더에 내려받기
+### 1단계: 저장소 내려받기
+
+네 폴더(frontend, backend, ai, infra)가 한 저장소에 들어 있습니다.
 
 ```powershell
-mkdir kimplanner
-cd kimplanner
-git clone https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/frontend.git
-git clone https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/backend.git
-git clone https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/ai.git
-git clone https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/infra.git
+git clone https://github.com/CHOOSLA/kimp-planner.git
+cd kimp-planner
 ```
 
 ### 2단계-A: Windows PowerShell로 바로 실행하기

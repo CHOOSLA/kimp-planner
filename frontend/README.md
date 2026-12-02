@@ -116,7 +116,7 @@ docker run -p 5500:80 kimplanner-frontend
 
 ## 6. 함께 동작하는 다른 저장소 (`kimplanner_10`)
 
-- **Frontend** (현재 저장소): [kimplanner_10/frontend](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/frontend)
-- **Backend** (Spring Boot API · DB · JWT): [kimplanner_10/backend](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/backend)
-- **AI Server** (FastAPI · LangGraph): [kimplanner_10/ai](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/ai)
-- **Infra & Docs** (전체 문서 · 통합 실행): [kimplanner_10/infra](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/infra)
+- **Frontend** (현재 저장소): [frontend/](../frontend/)
+- **Backend** (Spring Boot API · DB · JWT): [backend/](../backend/)
+- **AI Server** (FastAPI · LangGraph): [ai/](../ai/)
+- **Infra & Docs** (전체 문서 · 통합 실행): [infra/](../infra/)

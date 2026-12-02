@@ -153,7 +153,7 @@ copy .env.example .env
 
 ## 6. 함께 동작하는 다른 저장소 (`kimplanner_10`)
 
-- **Frontend**: [kimplanner_10/frontend](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/frontend)
-- **Backend**: [kimplanner_10/backend](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/backend)
-- **AI Server** (현재 저장소): [kimplanner_10/ai](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/ai)
-- **Infra & Docs**: [kimplanner_10/infra](https://lab.ssafy.com/s16/a11/project/finalproject/kimplanner_10/infra)
+- **Frontend**: [frontend/](../frontend/)
+- **Backend**: [backend/](../backend/)
+- **AI Server** (현재 저장소): [ai/](../ai/)
+- **Infra & Docs**: [infra/](../infra/)
