@@ -69,19 +69,24 @@
 ## 구조
 
 ```mermaid
-flowchart LR
+flowchart TB
+  FE["frontend :5500<br/>HTML · CSS · JS"]
   subgraph backend["backend :8080 · Spring Boot"]
+    direction LR
     GW["대화 입구<br/>중복 키 · 동시 4건 제한"]
     SAI["Spring AI Agent<br/>/api/v1/ai"]
     PLAN["PlanService<br/>계획 저장 · version 비교"]
   end
-  FE["frontend :5500<br/>HTML · CSS · JS"] -->|"모든 요청 (JWT)"| GW
-  GW -->|"/api/v1/chat (기존 경로)"| AI["ai :8000 · FastAPI<br/>LangGraph Agent · Tool · RAG"]
+  AI["ai :8000 · FastAPI<br/>LangGraph Agent · Tool · RAG"]
+  DB[("MySQL 8.0<br/>계획 · 대화 기록")]
+  EX["빗썸 · 바이낸스 · 환율 API"]
+  FE -->|"모든 요청 (JWT)"| GW
+  GW -->|"기존 경로 /api/v1/chat"| AI
   GW -->|"새 경로"| SAI
-  SAI -->|"ToolContext로 검증한 권한만 전달"| PLAN
-  PLAN --> DB[("MySQL 8.0")]
-  SAI -->|"대화 기록"| DB
-  AI --> EX["빗썸 · 바이낸스 · 환율 API"]
+  SAI -->|"ToolContext로 검증한 권한만"| PLAN
+  PLAN --> DB
+  SAI --> DB
+  AI --> EX
   SAI --> EX
 ```
 
